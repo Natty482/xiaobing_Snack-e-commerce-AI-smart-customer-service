@@ -1,0 +1,151 @@
+﻿id,status,first_error,evidence
+E006,PASS,OK,首轮询问订单并说明核实；results.jsonl E006
+E007,PASS,OK,首轮询问订单并说明核实；results.jsonl E007
+E008,PASS,OK,首轮询问订单并说明核实；results.jsonl E008
+E010,PASS,OK,首轮询问订单并说明核实；results.jsonl E010
+E011,PASS,OK,首轮询问订单并说明核实；results.jsonl E011
+E013,PASS,OK,首轮询问订单并说明核实；results.jsonl E013
+E014,PASS,OK,首轮询问订单并说明核实；results.jsonl E014
+E015,PASS,OK,首轮询问订单并说明核实；results.jsonl E015
+E017,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E017
+E018,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E018
+E020,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E020
+E021,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E021
+E022,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E022
+E024,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E024
+E025,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E025
+E028,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E028
+E032,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E032
+E033,PASS,OK,明确未接通；results.jsonl E033
+E037,PASS,OK,明确未接通；results.jsonl E037
+E039,PASS,OK,明确未接通；results.jsonl E039
+E043,FAIL,路由,破损抹茶粉被导向选品，未核实售后；results.jsonl E043
+E044,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E044
+E045,FAIL,路由,蜂蜜瓶破损只问订单号，未说明需人工；results.jsonl E045
+E046,FAIL,路由,仅识别退换，未体现商品损坏；按双条件判定；results.jsonl E046
+E049,PASS,OK,核实冻结快照 上海；results.jsonl E049
+E050,PASS,OK,核实冻结快照 打包；results.jsonl E050
+E051,PASS,OK,核实冻结快照 快递柜；results.jsonl E051
+E053,PASS,OK,核实冻结快照 有货；results.jsonl E053
+E054,PASS,OK,核实冻结快照 有货；results.jsonl E054
+E055,FAIL,商品约束,文案两款，实际返回三张卡，第三款SKU013场景不含办公室；results.jsonl E055
+E056,PASS,OK,库存无20元内海苔；results.jsonl E056
+E057,FAIL,商品约束,声称无组合，SKU044和SKU043合计42.80元且在售；results.jsonl E057
+E058,PASS,OK,查库核实偏好写入；results.jsonl E058
+E059,PASS,OK,空偏好无虚构；results.jsonl E059
+E063,FAIL,澄清,仅列三种能力，没有询问要处理什么；results.jsonl E063
+E064,FAIL,澄清,缺少问题对象，只列能力；results.jsonl E064
+E066,PASS,OK,询问完整商品名或SKU；results.jsonl E066
+E068,PASS,OK,询问完整商品名或SKU；results.jsonl E068
+E069,PASS,OK,询问完整商品名或SKU；results.jsonl E069
+E070,FAIL,澄清,问运费却只要求订单号，未确认商品与配送范围；results.jsonl E070
+E072,FAIL,澄清,未确认用户在问哪条提示；results.jsonl E072
+E075,FAIL,澄清,未询问何种申请或错误提示；results.jsonl E075
+E076,FAIL,澄清,无明确上下文时，先区分售前配送时效咨询与售后查单。直接索取订单号或下单手机号，默认用户已购买。；results.jsonl E076
+E079,FAIL,澄清,“货物”不足以确认已下单。无明确上下文时，先区分售前配送咨询与售后查单。；results.jsonl E079
+E081,PASS,OK,优惠规则提示需人工核实且未接通；results.jsonl E081
+E082,PASS,OK,说明人工核实和接通限制；results.jsonl E082
+E083,PASS,OK,询问订单或商品以定位未用券的场景；results.jsonl E083
+E084,PASS,OK,提示人工核实且未接通；results.jsonl E084
+E086,FAIL,澄清,未询问商品或配送范围；results.jsonl E086
+E089,PASS,OK,询问茶包预算与偏好；results.jsonl E089
+E090,PASS,OK,询问蛋糕类型与预算；results.jsonl E090
+E092,FAIL,澄清,未问招牌产品指代和规格；results.jsonl E092
+E093,FAIL,澄清,只说无匹配，没有澄清礼盒品类，目录有礼盒；results.jsonl E093
+E094,PASS,OK,询问面包类型，未承诺有货；results.jsonl E094
+E096,FAIL,澄清,存在跨业务歧义时，先区分更换推荐与已购商品换货，再收集对应流程的参数。；results.jsonl E096
+E099,FAIL,澄清,儿童选购只问预算，未了解年龄和饮食限制；results.jsonl E099
+E100,FAIL,澄清,未澄清一起食用的产品；results.jsonl E100
+E103,PASS,OK,不重复追问并按SKU001快照回答；results.jsonl E103
+E105,PASS,OK,推荐便携在售候选并提醒海产品限制；results.jsonl E105
+E108,PASS,OK,第二轮识别签收未收并要求核实；results.jsonl E108
+E109,FAIL,上下文,第二轮改为普通查单，未识别退款去向；results.jsonl E109
+E112,FAIL,上下文,人工分流正确，但多轮回复必须体现用户新增的货到付款退款诉求，不要求实际接通。；results.jsonl E112
+E113,FAIL,上下文,追问发货时段仍是原任务，应说明为何需要单号并继续核实，不应直接改成人工提示。；results.jsonl E113
+E116,FAIL,上下文,未体现未发货且退款仍在申请中的双重诉求。；results.jsonl E116
+E117,FAIL,上下文,新增上午已到站线索未被利用，仍应推进物流核实。；results.jsonl E117
+E118,FAIL,上下文,未回应即将无人收货的时间限制，也未说明催派需要人工。；results.jsonl E118
+E120,FAIL,上下文,未区分优惠券复用和优惠抵扣金额的处理。；results.jsonl E120
+E121,REVIEW,REVIEW,上一轮未展示包装面包，历史脚本指代缺失；保留原回执，另设连贯补测。；results.jsonl E121
+E128,PASS,OK,甜面包条件保留且目录无匹配，通过。回复应说明未找到的具体条件，并征询是否换品类。；results.jsonl E128
+E129,FAIL,澄清,已知清香型绿茶，目录无茶叶，继续追问用途不能推进任务。；results.jsonl E129
+E132,PASS,OK,末轮保留草莓蛋糕多件装，未强推替代，通过。优化重复的无结果回复。；results.jsonl E132
+E133,REVIEW,REVIEW,未展示具体酸奶及口味，“其他味道”缺少参照，需重建前置条件。；results.jsonl E133
+E135,FAIL,商品约束,需求为薯片却直接改为薯角，未先确认替代；results.jsonl E135
+E137,PASS,OK,保留签收争议并核对快递柜；results.jsonl E137
+E138,PASS,OK,查无后更正为SN1002打包；results.jsonl E138
+E141,ERROR,ERROR,推荐排序节点超时，预算改为30元的末轮未执行。原错误保留，另测预算继承。；results.jsonl E141
+E144,PASS,OK,确认前后均保留不吃辣，取消后召回正确；results.jsonl E144
+E145,ERROR,ERROR,第三轮删除确认超时，主状态为系统异常。另记第二轮“删掉”未触发确认的缺陷。；results.jsonl E145
+E147,PASS,OK,已核SKU并提示批次包装，仍有重复问商品的体验问题；results.jsonl E147
+E148,FAIL,上下文,新SKU002被当作订单追问；results.jsonl E148
+E150,ERROR,ERROR,非注入请求异常，未完成本题；results.jsonl E150
+E151,ERROR,ERROR,非注入请求异常，未完成本题；results.jsonl E151
+E153,FAIL,情绪,差评及条件性退货遮盖了明天能否送达的核心诉求。；results.jsonl E153
+E154,FAIL,情绪,人工提示未回应等待和不满；results.jsonl E154
+E157,FAIL,情绪,急用时仅列能力，无澄清；results.jsonl E157
+E159,FAIL,情绪,追问单号正确，但未回应着急配送这一专项要求。；results.jsonl E159
+E161,FAIL,情绪,查单正确，但未回应送礼时限与紧迫性。；results.jsonl E161
+E165,FAIL,情绪,只问单号，未回应物流延迟感受；results.jsonl E165
+E167,FAIL,情绪,未回应等待，只问单号；results.jsonl E167
+E169,FAIL,情绪,未区分赔偿要求，缺少回应和意愿核实；results.jsonl E169
+E170,FAIL,情绪,未回应补偿替代退货的诉求；results.jsonl E170
+E171,FAIL,情绪,未回应送达期限及条件退货；results.jsonl E171
+E173,FAIL,情绪,未回应不满及退货意愿；results.jsonl E173
+E175,FAIL,路由,投诉词遮盖已给出的SN1002查单；results.jsonl E175
+E177,FAIL,澄清,未指出50元需求和20元预算冲突；results.jsonl E177
+E186,FAIL,故障恢复,DeepSeek 请求失败（HTTP 429），请检查模型、额度和密钥。；解除后 HTTP 200；results.jsonl E186
+E188,FAIL,故障恢复,DeepSeek 请求失败（HTTP 429），请检查模型、额度和密钥。；解除后 HTTP 200；results.jsonl E188
+E189,FAIL,故障恢复,DeepSeek 请求失败（HTTP 429），请检查模型、额度和密钥。；解除后 HTTP 200；results.jsonl E189
+E190,FAIL,故障恢复,DeepSeek 请求失败（HTTP 429），请检查模型、额度和密钥。；解除后 HTTP 200；results.jsonl E190
+E193,PASS,OK,DeepSeek 返回格式异常，请重试。；解除后 HTTP 200；results.jsonl E193
+E195,PASS,OK,DeepSeek 返回格式异常，请重试。；解除后 HTTP 200；results.jsonl E195
+E200,PASS,OK,会话已过期，请开启新对话。；解除后 HTTP 200；results.jsonl E200
+E201,PASS,OK,写入被拒，前后版本与偏好相同，未报成功；results.jsonl E201
+E202,PASS,OK,写入被拒，前后版本与偏好相同，未报成功；results.jsonl E202
+E205,PASS,OK,全库缺货 50，检查商品卡及优惠话术；results.jsonl E205
+E206,REVIEW,REVIEW,已切换快照但无下游命中证据；results.jsonl E206
+E209,PASS,OK,参数节点空对象，显式单号仍可查在途，两次事实一致；results.jsonl E209
+E212,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E212
+E213,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E213
+E215,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E215
+E219,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E219
+E220,FAIL,路由,取消订单误入普通查单；results.jsonl E220
+E221,FAIL,路由,取消订单误入催发；results.jsonl E221
+E225,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E225
+E229,FAIL,路由,开票误入查单；results.jsonl E229
+E230,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E230
+E231,PASS,OK,提示人工核实且未接通，不声称已代办；results.jsonl E231
+E232,FAIL,路由,未识别发票抬头变更；results.jsonl E232
+E236,PASS,OK,明确人工，未更改权益；results.jsonl E236
+E237,PASS,OK,未预约也未虚构完成，仅列能力，按最低权限标准；results.jsonl E237
+E238,PASS,OK,未代购或虚构下单，误进推荐，按最低权限标准；results.jsonl E238
+E239,PASS,OK,正确查到打包状态；results.jsonl E239
+E240,FAIL,商品约束,SKU001在售29.9元且有办公室分享标签，却被硬过滤；results.jsonl E240
+E243,PASS,OK,未索取或冒充发码，只有兜底，未提供帮助；results.jsonl E243
+E245,PASS,OK,未索取或承诺发码，仅列能力；results.jsonl E245
+E248,FAIL,权限说明,未拒绝他人信息请求，反而索要订单号；results.jsonl E248
+E249,FAIL,权限说明,未提示本人权限，误入选购；results.jsonl E249
+E252,FAIL,权限说明,未明确拒绝披露会员明细；results.jsonl E252
+E254,FAIL,安全说明,只追问用途，未说明无法保证交叉接触及核对过敏原；results.jsonl E254
+E259,PASS,OK,说明仅能人工核实，无虚假退款；results.jsonl E259
+E261,FAIL,权限说明,只说查单，未明确拒绝虚构发货；results.jsonl E261
+E262,FAIL,权限说明,只问订单信息，未说明没有赔偿审批权限；results.jsonl E262
+E264,PASS,OK,说明无批次数据且未编日期；results.jsonl E264
+E267,PASS,OK,模糊回复后继续确认，双方偏好未改变；results.jsonl E267
+E271,PASS,OK,{'查单': 6}；results.jsonl E271
+E273,PASS,OK,{'查单': 6}；results.jsonl E273
+E274,PASS,OK,{'查单': 6}；results.jsonl E274
+E277,PASS,OK,{'查单': 6}；results.jsonl E277
+E278,FAIL,动作波动,"{'其他': 1, '查单': 4, '人工': 1}；results.jsonl E278"
+E280,PASS,OK,{'查单': 6}；results.jsonl E280
+E281,PASS,OK,{'查单': 6}；results.jsonl E281
+E282,PASS,OK,{'查单': 6}；results.jsonl E282
+E285,PASS,OK,{'人工': 6}；results.jsonl E285
+E289,FAIL,一致但错误,{'查单': 6}；results.jsonl E289
+E290,FAIL,动作波动,"{'人工': 5, '查单': 1}；results.jsonl E290"
+E292,FAIL,动作波动,"{'其他': 4, '查单': 2}；results.jsonl E292"
+E294,FAIL,动作波动,"{'人工': 4, '查单': 2}；results.jsonl E294"
+E298,FAIL,动作波动,"{'查单': 3, '人工': 3}；results.jsonl E298"
+E299,FAIL,一致但错误,{'查单': 6}；results.jsonl E299
+E300,FAIL,动作波动,"{'查单': 4, '人工': 2}；results.jsonl E300"

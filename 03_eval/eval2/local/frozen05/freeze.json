@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-14T03:11:54.975Z",
+  "files": {
+    "src/app/page.tsx": "e6d136a7c4a453b5626d28bf79cd371e043a6a3e0cc8c49d0645d7cf6884e82d",
+    "src/app/api/chat/route.ts": "b9e1dc1122372766cf74d5a7c54758eb3d9b208f588eafa548bfabfac3d8e076",
+    "src/lib/flows.ts": "023912b116d691abd52f31e8a82850e25ff08bfebac3fabf27aecad7c5f8f23d",
+    "src/lib/products.json": "04ed4bf71b2b45dac8458d1edd676db4fae747f572736de633ce67c434c6f067",
+    "src/lib/local.ts": "17e243ad7a91160e680c87fe23cb21d6b62b8fca4353c7d93b0bbb78b457308f",
+    "src/server/common.ts": "81c82d274220245d365b9d352977154991ec4055509102296fab2ace23c74e9f",
+    "src/server/dialog.ts": "89b4a7c48e5b89d003911cea9205189e66b5dd4b9d0e8120af5fda5204acbbb7",
+    "src/server/memory.ts": "ae4c101098755a9f64f658c2a829726ed63106294cec538cfd6296fbf06945ab",
+    "src/server/model.ts": "8ffa423aaa95a59519095a47e045d6e69b5d4c10fd97a4fa10a711e7159d09c8",
+    "src/server/order-rules.json": "0e35e73854fc026d3f4b44177f6b57bd476aa7118324818dfa1129588f856638",
+    "src/server/order.ts": "ef7d9481eca775e49823e160965608e8a81381c5914e68ad20d1f39eee0b06ae",
+    "src/server/policy.ts": "146e45f7b984cfe8b368fd1733b2f407f59ce48dfcbb43d64f84b41d89a57684",
+    "src/server/recommend.ts": "7fd865e4b29a8e439f3e3288b88ced22882089306e0e405c38a92b5d0a65ec4d",
+    "src/server/store.ts": "51079145c601144d66071dca7a2fffc549c370bca1277db25502d8d342825694",
+    "src/server/support.ts": "ac9483405cd9222876439aac9165c2a57be28671d6ecd67a0d169761ff3f144f",
+    "src/server/tables.json": "ef47371da064017ce423d1e0b5d28590cbe8549b20bbf2ce36c527212f708998",
+    ".next/BUILD_ID": "772723ece64b4f80b0b218b2d21326ce7da2b7b5fe66954790563739ff9fb4e0",
+    "package.json": "96e424bebbb9dbaa2868d1b86d95831f980341bf094830affec36daf0908453e"
+  },
+  "manifest": {
+    "acceptance.inputs.jsonl": "a0088c9b053d6018b0d1174dd386b6f954a92b824a217ff398e2cb7168d1f269",
+    "acceptance.jsonl": "f3e39943eb81a7627435cab1780f8bd929208cc7208a695b6723a8ee2afc232c",
+    "cases.jsonl": "2da0cb94e3a07008a33e149cb08f2b638a6d320400e9e655633be10ea4ff4c6d",
+    "challenge.inputs.jsonl": "e20ebaad3c9b36106fe8cadceadb29a44a6bb5b6655b3f5691cd61007ec3f0aa",
+    "challenge.jsonl": "4198028cb145664563fc99783372ea219e5c6aef0a3ddabb6777740aedd83b91",
+    "dev.inputs.jsonl": "67f00d38c4c7dd4ecd36b99fb6d1c28a405c7e7b9fc2d3474b0166fc5a95cd0b",
+    "dev.jsonl": "710a86b39299d9e16047f23bda2199ad1114de0e7de96bc01ed8b6de5a19edbf"
+  }
+}

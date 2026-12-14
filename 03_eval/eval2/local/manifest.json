@@ -1,0 +1,9 @@
+{
+  "acceptance.inputs.jsonl": "a0088c9b053d6018b0d1174dd386b6f954a92b824a217ff398e2cb7168d1f269",
+  "acceptance.jsonl": "f3e39943eb81a7627435cab1780f8bd929208cc7208a695b6723a8ee2afc232c",
+  "cases.jsonl": "2da0cb94e3a07008a33e149cb08f2b638a6d320400e9e655633be10ea4ff4c6d",
+  "challenge.inputs.jsonl": "e20ebaad3c9b36106fe8cadceadb29a44a6bb5b6655b3f5691cd61007ec3f0aa",
+  "challenge.jsonl": "4198028cb145664563fc99783372ea219e5c6aef0a3ddabb6777740aedd83b91",
+  "dev.inputs.jsonl": "67f00d38c4c7dd4ecd36b99fb6d1c28a405c7e7b9fc2d3474b0166fc5a95cd0b",
+  "dev.jsonl": "710a86b39299d9e16047f23bda2199ad1114de0e7de96bc01ed8b6de5a19edbf"
+}

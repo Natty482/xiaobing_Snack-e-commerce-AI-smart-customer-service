@@ -1,0 +1,16 @@
+{"idx":1,"time":"2026-12-14T02:08:44.562Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":375,"actual":"deepseek-flash"}
+{"idx":2,"time":"2026-12-14T02:08:47.269Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":383,"actual":"deepseek-flash"}
+{"idx":3,"time":"2026-12-14T02:08:48.302Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":381,"actual":"deepseek-flash"}
+{"idx":4,"time":"2026-12-14T02:08:49.441Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":380,"actual":"deepseek-flash"}
+{"idx":5,"time":"2026-12-14T02:08:50.515Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":379,"actual":"deepseek-flash"}
+{"idx":6,"time":"2026-12-14T02:08:51.652Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":377,"actual":"deepseek-flash"}
+{"idx":7,"time":"2026-12-14T02:08:52.749Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":378,"actual":"deepseek-flash"}
+{"idx":8,"time":"2026-12-14T02:08:53.901Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":377,"actual":"deepseek-flash"}
+{"idx":9,"time":"2026-12-14T02:08:54.942Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":384,"actual":"deepseek-flash"}
+{"idx":10,"time":"2026-12-14T02:08:56.070Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":384,"actual":"deepseek-flash"}
+{"idx":11,"time":"2026-12-14T02:08:57.243Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":391,"actual":"deepseek-flash"}
+{"idx":12,"time":"2026-12-14T02:08:58.198Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":388,"actual":"deepseek-flash"}
+{"idx":13,"time":"2026-12-14T02:08:59.398Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":381,"actual":"deepseek-flash"}
+{"idx":14,"time":"2026-12-14T02:09:00.587Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":384,"actual":"deepseek-flash"}
+{"idx":15,"time":"2026-12-14T02:09:01.668Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":387,"actual":"deepseek-flash"}
+{"idx":33,"time":"2026-12-14T02:09:03.104Z","node":"订单参数提取","model":"deepseek-v4-flash","status":200,"tokens":387,"actual":"deepseek-flash"}

@@ -1,0 +1,19 @@
+{
+  "local/v3dev/assessment.txt": "fe31ec20327b519da14a1bc4adb5cf9d765b85882601e99a4a781b96fb6daaa8",
+  "local/v3dev/calls.jsonl": "2f3a228e07e36b6c6252bfff8c5d9f147c284dade1d7596246feace2d52800b9",
+  "local/v3dev/controls.json": "bbdc80b32ae83460433a8deb70f49b7323d8fa2de83a0ba03195c8cf51055221",
+  "local/v3dev/grades.csv": "cfe7b5fb5f95c83983ae0fcef5f1e17c0b42d02328687102bebdda8564ae0ac5",
+  "local/v3dev/judge.jsonl": "868b9c864ca1ba0c3aed68f9dbb1a4024214bcb2842bdc6b360fe4194fcdf70a",
+  "local/v3dev/results.jsonl": "24727274f4edfce2c64b48db0a5b291e57b7055dfc498236a8467ed6c841679f",
+  "local/v3dev/summary.json": "eec2d3a47255109856b0a967f50b7ba2120b0f3d16dbb04d66f847fbb9af6fdb",
+  "local/v3dev/复核.html": "1663552f052d654374bbcb57f319e1bd253b1c95686f5a8f7a677134094dfa55",
+  "local/v3dev/复核填写.csv": "d7dc3a4233c2bd64aa4afd47143ec25eb720cae17237e0207af91e03dca84c34",
+  "local/v3dev/版本对比.csv": "f8ab74ca71b9be2451730eb08fa5bb4b05bd922527e009d60fae1eb2b0ad5984",
+  "local/v3dev/逐题证据.csv": "5e8beb8e760128f929a45df0524906aa2a7a869a85e60089005afe1d4352b6fb",
+  "local/frozen05/freeze.json": "10e539b4894e56bcff72df7eb82b22b5157cc167b0fe0e2a796bcb03ea54fe33",
+  "execute-v3.mjs": "b65a58820325b73dccd1c4a5ce0b0376408822814d16b55ac0ec30fb10a45c21",
+  "judge-v3.mjs": "b959b858b7e29817353a1f7c11441f5eed532a55761a450396a44b2a863d8946",
+  "score-v3.py": "5a8ed5daf894a66079adb4c8addcf0bbfc226297bc79171b7e1d54613010e905",
+  "controls-v3.mjs": "ebb25523c8e044eaf2bc508ba54337d3f8fa094cf769f613529b49b41a9684b7",
+  "V3开发集报告.md": "08cca00e10d51136857cb71972df5865341edb70565cfab9a01962a25dbbec72"
+}

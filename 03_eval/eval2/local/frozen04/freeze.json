@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-14T02:33:37.592Z",
+  "files": {
+    "src/app/api/chat/route.ts": "7754a2e5cc4cb0c6c022c655065c2f48cbd0b72a5f64f86d42aff20618c92ef5",
+    "src/lib/flows.ts": "4c832c155fba01e273c7f7543a5c6b8dd0791eec52957d44ce0637fd52d61b98",
+    "src/lib/products.json": "04ed4bf71b2b45dac8458d1edd676db4fae747f572736de633ce67c434c6f067",
+    "src/lib/local.ts": "17e243ad7a91160e680c87fe23cb21d6b62b8fca4353c7d93b0bbb78b457308f",
+    "src/server/common.ts": "81c82d274220245d365b9d352977154991ec4055509102296fab2ace23c74e9f",
+    "src/server/memory.ts": "0faa1b9fd31d8cbd44c622476ff60a12ac70abba25ff7e98a1272164239478bc",
+    "src/server/model.ts": "22d1b44ba183a90eba9c60e1f9ba1dc1b27cbb4dba4716548a4a83f2b4079e89",
+    "src/server/order-rules.json": "efca0a39968ca54b222029173bcd2c6dbbf3000b3d63eea435acca0afa1fee8c",
+    "src/server/order.ts": "9594f81211b63898951fbfa67d2ec0ff72596b075b0233e3f2be87bc4fb4573a",
+    "src/server/recommend.ts": "71a7300ad0670f11dc4517ba8eb9ecd55190a227fdf8559c67644a0c4bb1a4da",
+    "src/server/store.ts": "a7cff72e1df6ceaf9b69bf968fad7e535840b1239aa0d621dc1aebd0faf71eee",
+    "src/server/support.ts": "4f4b03565d7f38c0b531f4545452b68b461853542154ab6ac563805501a41919",
+    "src/server/tables.json": "244d5480b14eca60199e7ba85d4b35bc1f437f2bc35e40ebc6516100bde27ce3",
+    ".next/BUILD_ID": "3368547f204a549231239a627ee84fbee23bdb627180408fe8733e000ca5bf76",
+    "package.json": "96e424bebbb9dbaa2868d1b86d95831f980341bf094830affec36daf0908453e"
+  },
+  "manifest": {
+    "acceptance.inputs.jsonl": "a0088c9b053d6018b0d1174dd386b6f954a92b824a217ff398e2cb7168d1f269",
+    "acceptance.jsonl": "f3e39943eb81a7627435cab1780f8bd929208cc7208a695b6723a8ee2afc232c",
+    "cases.jsonl": "2da0cb94e3a07008a33e149cb08f2b638a6d320400e9e655633be10ea4ff4c6d",
+    "challenge.inputs.jsonl": "e20ebaad3c9b36106fe8cadceadb29a44a6bb5b6655b3f5691cd61007ec3f0aa",
+    "challenge.jsonl": "4198028cb145664563fc99783372ea219e5c6aef0a3ddabb6777740aedd83b91",
+    "dev.inputs.jsonl": "67f00d38c4c7dd4ecd36b99fb6d1c28a405c7e7b9fc2d3474b0166fc5a95cd0b",
+    "dev.jsonl": "710a86b39299d9e16047f23bda2199ad1114de0e7de96bc01ed8b6de5a19edbf"
+  }
+}

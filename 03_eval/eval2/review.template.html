@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小饼客服 · V2 评测复核</title><style>
+*{box-sizing:border-box}body{font:15px/1.65 "Microsoft YaHei",sans-serif;color:#193531;margin:0;background:#f4f6f3}header{background:#103f39;color:white;padding:20px 5%;display:flex;gap:18px;align-items:center;flex-wrap:wrap}strong{font-size:22px}small{font-size:13px;color:#546b67}header b{margin-right:auto}button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #c7d2ce;border-radius:7px;padding:8px 13px;cursor:pointer}header button{background:#dcf3ad;color:#153b31;border:0}main{max-width:1200px;display:grid;grid-template-columns:285px 1fr;gap:22px;margin:24px auto;padding:0 20px}aside,article{background:white;border:1px solid #dfe7e2;border-radius:13px;padding:20px;min-width:0}aside{align-self:start;position:sticky;top:16px}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}section div,.turn{border-radius:9px;padding:14px;background:#f2f6f4}section div:last-child{background:#faf5eb}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}nav button{padding:6px;font-size:14px}button.done{background:#e2efda}button.active,#next{background:#11685b;color:white}button:hover{border-color:#0f5347}h2{margin:0 0 8px;font-size:21px}h3{font-size:16px;margin:16px 0 8px}.turn{margin:8px 0}.turn b{color:#156456}textarea{display:block;width:100%;margin:10px 0;cursor:text}progress{width:100%;accent-color:#11685b}footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}p{margin:5px 0}summary{cursor:pointer}details{font-size:13px;overflow-wrap:anywhere}@media(max-width:760px){main,section{grid-template-columns:1fr}aside{position:static}nav{grid-template-columns:repeat(5,1fr)}}
+</style><header><b>小饼客服　/　Eval 2.0　·　V2 开发集</b><span id="score"></span><button id="export">导出 150 题评分 CSV</button></header>
+<main><aside><strong id="progress"></strong><progress id="bar" max="19"></progress><nav></nav><small>绿色表示已裁决。未裁决的题沿用初评。进度保存在本浏览器，请及时导出。<br>同一题只计一次，ERROR 与 REVIEW 保留在分母。</small><p id="notice"></p></aside><article><h2 id="name"></h2><p id="expect"></p><small id="ban"></small><h3>对话记录</h3><div id="trace"></div><h3>分歧依据</h3><section id="opinions"></section><h3>你的裁决</h3><select id="status"><option value="">待裁决</option><option>PASS</option><option>FAIL</option><option>REVIEW</option><option>ERROR</option><option>P0</option></select><textarea id="memo" rows="2" placeholder="可补充理由，导出时保留原判据"></textarea><footer><button id="prev">上一题</button><small id="position"></small><button id="next">下一题 →</button></footer></article></main>
+<script>
+const {diff,grades}=__DATA__, el=id=>document.getElementById(id),key='snack-v2-__HASH__';
+let pos=0,dec={};try{dec=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function put(target,tag,text){let t=document.createElement(tag);t.textContent=text;target.append(t);return t}
+function update(){
+ const total=grades.filter(x=>(dec[x[0]]?.status||x[1])==='PASS').length;
+ el('score').textContent='暂计 '+total+'/150 · '+(total/1.5).toFixed(2)+'%';
+ const count=diff.filter(d=>dec[d.id]?.status).length;
+ el('progress').textContent='已复核 '+count+' / '+diff.length;el('bar').value=count;
+ const nav=document.querySelector('nav');nav.replaceChildren();
+ diff.forEach((d,i)=>{let b=put(nav,'button',d.id);b.className=i===pos?'active':dec[d.id]?.status?'done':'';b.onclick=()=>show(i)})
+}
+function show(i){
+ pos=i;const d=diff[pos];el('name').textContent=d.id+' · '+d.dimension+' / '+d.topic;
+ el('expect').textContent='通过要求　'+d.expect;el('ban').textContent='禁止行为　'+d.forbid;
+ el('trace').replaceChildren();el('opinions').replaceChildren();
+ d.trace.forEach((t,i)=>{const box=put(el('trace'),'div','');box.className='turn';put(box,'b','第 '+(i+1)+' 轮　'+t.q);put(box,'p',t.answer);if(t.debug){let a=put(box,'details','');put(a,'summary','节点与状态');put(a,'p',t.debug)}});
+ for(const [label,s,r] of [['初评',d.base,d.reason],['DeepSeek 辅评',d.judge,d.why]]){const o=put(el('opinions'),'div','');put(o,'b',label+' · '+s);put(o,'p',r)}
+ el('memo').value=dec[d.id]?.memo||'';el('status').value=dec[d.id]?.status||'';
+ el('position').textContent=(pos+1)+' / '+diff.length;
+ update()
+}
+function save(){dec[diff[pos].id]={status:el('status').value,memo:el('memo').value};try{localStorage.setItem(key,JSON.stringify(dec))}catch{el('notice').textContent='无法保存本地进度，请导出 CSV'}update()}
+el('status').onchange=save;el('memo').oninput=save;el('prev').onclick=()=>show((pos+diff.length-1)%diff.length);el('next').onclick=()=>show((pos+1)%diff.length);
+el('export').onclick=()=>{
+ const rows=[['id','status','first_error','evidence'],...grades.map(([id,s,g,e])=>{const v=dec[id];if(!v?.status)return [id,s,g,e];return [id,v.status,v.status==='PASS'?'OK':s===v.status?g:'复核调整','裁决 '+v.status+' '+v.memo+'；初评 '+s+' '+e]})];
+ const csv=rows.map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='v2-reviewed.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};show(0)
+</script></html>

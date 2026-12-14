@@ -1,0 +1,7 @@
+**/.runtime/
+**/.next/
+**/__pycache__/
+**/*.log
+**/*.sqlite
+**/*.db
+**/*.tsbuildinfo

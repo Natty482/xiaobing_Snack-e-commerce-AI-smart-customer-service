@@ -1,0 +1,26 @@
+{
+  "V1": {
+    "pass": 22,
+    "p50": 987,
+    "p95": 2667,
+    "max": 3582,
+    "calls": 31,
+    "success": 31,
+    "tokens": 9047,
+    "modelCases": 28,
+    "modelP50": 1005,
+    "pending": 20
+  },
+  "V2": {
+    "pass": 33,
+    "p50": 18,
+    "p95": 1209,
+    "max": 2787,
+    "calls": 16,
+    "success": 16,
+    "tokens": 6116,
+    "modelCases": 16,
+    "modelP50": 1132,
+    "pending": 18
+  }
+}

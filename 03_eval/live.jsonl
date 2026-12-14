@@ -1,0 +1,3 @@
+{"id":1,"goal":"运输中","question":"帮我查一下订单 SN1001 到哪了？","reply":"正在为您查询，请稍等。","called":[0],"ms":73270}
+{"id":2,"goal":"待发货","question":"SN1002 发货了吗？","reply":"正在为您查询，请稍等。","called":[0],"ms":48483}
+{"id":3,"goal":"已签收","question":"订单 SN1003 现在是什么状态？","error":"UND_ERR_SOCKET","ms":92282}
