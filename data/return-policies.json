@@ -1,0 +1,38 @@
+[
+  {
+    "id": "return-policies-1",
+    "name": "外包装破损政策",
+    "status": "生效中",
+    "description": "外包装破损但内袋未受损时，可申请补发外盒或补偿；内袋破损需拍照核实后换货。",
+    "type": "破损",
+    "evidenceRequired": ["外包装照片", "内袋照片", "订单号"],
+    "slaHours": 24
+  },
+  {
+    "id": "return-policies-2",
+    "name": "商品缺件政策",
+    "status": "生效中",
+    "description": "签收后 48 小时内提供开箱照片和清单，核实后补发缺失商品。",
+    "type": "缺件",
+    "evidenceRequired": ["开箱照片", "商品清单", "订单号"],
+    "slaHours": 24
+  },
+  {
+    "id": "return-policies-3",
+    "name": "退换货政策",
+    "status": "生效中",
+    "description": "食品类商品未拆封且不影响二次销售时支持七天无理由；质量问题按实际证据核实换货。",
+    "type": "退换货",
+    "evidenceRequired": ["订单号", "商品状态照片"],
+    "slaHours": 48
+  },
+  {
+    "id": "return-policies-4",
+    "name": "退款政策",
+    "status": "生效中",
+    "description": "退款在仓库签收核验后原路退回，到账时间以支付渠道为准。不得承诺秒退或超出平台规则。",
+    "type": "退款",
+    "evidenceRequired": ["退款申请记录"],
+    "slaHours": 48
+  }
+]

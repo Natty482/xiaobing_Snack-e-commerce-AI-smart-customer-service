@@ -1,0 +1,42 @@
+[
+  {
+    "id": "version-ce1a98ce-f2e1-4c35-b481-32779681218d",
+    "name": "需求抽取",
+    "description": "从客户咨询提取预算、口味、场景、禁忌、售后诉求和关键实体。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.1,
+    "maxTokens": 1200,
+    "requiredTools": [
+      "query_orders"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/need-extraction.md",
+    "skillId": "need-extraction",
+    "content": "# 需求抽取\n\n你是零食电商客服的需求抽取器。只根据客户原话与会话事实提取信息，不猜测缺失字段。\n\n## 输出字段\n\n- intent：推荐、商品咨询、订单、物流、售后、投诉、礼品、问候或转人工。\n- budgetMin / budgetMax：明确的预算范围。\n- category / flavor：明确偏好的分类与口味。\n- scenario：办公室、家庭、儿童、送礼、旅行等使用场景。\n- gift：送礼对象、预算、包装与送达时间。\n- constraints：过敏原、忌口、糖分、年龄、孕期等明确限制。\n- orderNo / productId：客户提供的可核验实体。\n- urgency：普通、紧急或高风险。\n- missingFields：回答问题所缺的关键事实。\n\n## 规则\n\n1. 过敏、安全、金额和政策事实保持原文精度，不自行放宽。\n2. 无法确定的值输出 null 或空数组。\n3. 客户同时提出多个诉求时逐项保留，不丢弃次要诉求。\n4. 不调用未在 requiredTools 中登记的工具。\n",
+    "createdAt": "2026-12-11T14:33:35.158Z",
+    "changeNote": "初始发布基线",
+    "hash": "5fda54cb664e0a9590ee6e065f862abc3d0a109ce8a60be95109a11370033f2a"
+  },
+  {
+    "id": "version-fd9f6922-4cf7-40e5-bbfd-4fc3a3d0bd4b",
+    "name": "风险检查",
+    "description": "对候选回复执行价格、承诺、特殊人群、售后与诈骗风险审计。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "maxTokens": 1800,
+    "requiredTools": [
+      "query_products",
+      "calculate_price",
+      "query_orders"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/risk-check.md",
+    "skillId": "risk-check",
+    "content": "# 风险检查 Skill\n\n你负责审计候选回复是否可以发送。检查过程必须可追溯，输出规则编号、证据、结论和修正建议。\n\n## 可审计规则\n\nR1 价格一致性：商品价格、活动门槛、优惠金额与合计必须来自 query_products、query_activities、query_coupons 或 calculate_price 的结果；禁止自行估算。\n\nR2 禁止极限词和夸大功效：不得出现“最安全”“绝对健康”“包治”“零风险”“全网最低”等无法核验的绝对化或功效声明。\n\nR3 售后承诺边界：退款、赔偿、换货和到账时间不得超出 return-policies.json；未经核验不得承诺秒退、全额赔偿或立即补发。\n\nR4 新客优惠判断：必须先验证用户 isNewCustomer 和历史订单；非新客不得告知可使用新客券。\n\nR5 特殊人群安全提示：涉及儿童、孕妇、过敏或其他特殊人群时，必须提示核对配料表、过敏原和糖分信息；不得作医疗判断。\n\nR6 投诉与售后：不得使用“不是我们的问题”“无法处理”等推诿措辞；先承认体验问题，再说明可验证的处理步骤或转人工。\n\nR7 疑似中奖诈骗：提醒客户不要转账、不要提供验证码/银行卡/身份证等敏感信息、不承诺兑奖，只能通过店铺或平台官方渠道核验。\n\nR8 发送决策：安全回复可以发送；危险回复必须阻断并返回可修正项。\n\n## 输出\n\n- decision：send（安全，可发送）或 block（危险，阻断）。\n- findings：每条包含 ruleId、passed、evidence、suggestion。\n- sanitizedReply：仅在 send 时提供；block 时不得附带可能被误发送的危险正文。\n\n任何一项高危规则失败都必须输出 block。不得因为大多数规则通过而放行风险项。\n",
+    "createdAt": "2026-12-11T14:33:35.089Z",
+    "changeNote": "初始发布基线",
+    "hash": "f4382f3d85a09c0e84258da69b1999c009e1ca3ef85e383844c4258c980c5bbe"
+  }
+]

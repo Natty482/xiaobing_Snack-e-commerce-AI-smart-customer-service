@@ -1,0 +1,30 @@
+[
+  {
+    "id": "coupons-1",
+    "name": "新客满减券",
+    "status": "可领取",
+    "description": "首次下单用户满 99 元减 10 元。",
+    "type": "满减",
+    "threshold": 99,
+    "amount": 10,
+    "startDate": "2026-12-01",
+    "endDate": "2027-01-31",
+    "applicableProducts": [],
+    "userType": "新客",
+    "stackable": false
+  },
+  {
+    "id": "coupons-2",
+    "name": "坚果礼盒立减券",
+    "status": "可领取",
+    "description": "每日坚果礼盒满 89 元减 8 元。",
+    "type": "商品满减",
+    "threshold": 89,
+    "amount": 8,
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "applicableProducts": ["products-1"],
+    "userType": "全部",
+    "stackable": false
+  }
+]

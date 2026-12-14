@@ -1,0 +1,271 @@
+[
+  {
+    "id": "query_products",
+    "name": "查询商品",
+    "description": "按关键词、分类、口味、标签和价格上限查询在售商品。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "flavor": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "maxPrice": {
+          "type": "number",
+          "minimum": 0
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "outputExample": [
+      {
+        "id": "products-1",
+        "name": "每日坚果礼盒",
+        "price": 89.9,
+        "stock": 320
+      }
+    ],
+    "enabled": true,
+    "testable": true,
+    "source": "data/products.json",
+    "version": "1.0.0"
+  },
+  {
+    "id": "query_activities",
+    "name": "查询活动",
+    "description": "查询有效期内适用于指定商品的活动。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "activeOnly": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "outputExample": [
+      {
+        "id": "activities-1",
+        "name": "冬日零食节",
+        "threshold": 199,
+        "discount": 30
+      }
+    ],
+    "enabled": true,
+    "testable": true,
+    "source": "data/activities.json",
+    "version": "1.0.0"
+  },
+  {
+    "id": "query_coupons",
+    "name": "查询优惠券",
+    "description": "按商品、订单金额和用户类型筛选可用优惠券。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string"
+        },
+        "orderAmount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "outputExample": [
+      {
+        "id": "coupons-2",
+        "name": "坚果礼盒立减券",
+        "threshold": 89,
+        "amount": 8
+      }
+    ],
+    "enabled": true,
+    "testable": true,
+    "source": "data/coupons.json",
+    "version": "1.0.0"
+  },
+  {
+    "id": "calculate_price",
+    "name": "计算价格",
+    "description": "按商品、数量、活动与优惠券计算可审计订单价格。",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "productId",
+              "quantity"
+            ],
+            "properties": {
+              "productId": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "userId": {
+          "type": "string"
+        },
+        "activityId": {
+          "type": "string"
+        },
+        "couponId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "subtotal": {
+          "type": "number"
+        },
+        "activityDiscount": {
+          "type": "number"
+        },
+        "couponDiscount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        }
+      }
+    },
+    "outputExample": {
+      "subtotal": 269.7,
+      "activityDiscount": 30,
+      "couponDiscount": 0,
+      "total": 239.7,
+      "currency": "CNY"
+    },
+    "enabled": true,
+    "testable": true,
+    "source": "data/products.json + activities.json + coupons.json",
+    "version": "1.0.0"
+  },
+  {
+    "id": "query_orders",
+    "name": "查询订单",
+    "description": "按订单号或用户查询订单金额、物流与售后状态。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderNo": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "outputExample": [
+      {
+        "orderNo": "SN20261211001",
+        "status": "已发货",
+        "logisticsStatus": "运输中"
+      }
+    ],
+    "enabled": true,
+    "testable": true,
+    "source": "data/orders.json",
+    "version": "1.0.0"
+  },
+  {
+    "id": "query_logistics",
+    "name": "查询物流",
+    "description": "按订单号或运单号查询物流节点。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "orderNo": {
+          "type": "string"
+        },
+        "trackingNo": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "outputExample": [
+      {
+        "trackingNo": "SFDEMO20261211001",
+        "status": "运输中",
+        "description": "杭州转运中心已发出"
+      }
+    ],
+    "enabled": true,
+    "testable": true,
+    "source": "data/logistics.json",
+    "version": "1.0.0"
+  }
+]

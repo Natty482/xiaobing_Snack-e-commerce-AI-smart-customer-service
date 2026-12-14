@@ -1,0 +1,182 @@
+[
+  {
+    "id": "need-extraction",
+    "name": "需求抽取",
+    "description": "从客户咨询提取预算、口味、场景、禁忌、售后诉求和关键实体。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.1,
+    "maxTokens": 1200,
+    "requiredTools": [
+      "query_orders"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/need-extraction.md"
+  },
+  {
+    "id": "recommendation-decision",
+    "name": "推荐决策",
+    "description": "根据真实库存、偏好与安全风险决定是否推荐及推荐哪些商品。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "maxTokens": 1400,
+    "requiredTools": [
+      "query_products",
+      "query_activities",
+      "query_coupons"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/recommendation-decision.md"
+  },
+  {
+    "id": "recommendation-reason",
+    "name": "推荐理由",
+    "description": "用可核验的商品事实解释推荐理由，不夸大功效。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.3,
+    "maxTokens": 1000,
+    "requiredTools": [
+      "query_products"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/recommendation-reason.md"
+  },
+  {
+    "id": "response-generator",
+    "name": "回复生成",
+    "description": "生成简洁、温暖、事实可追溯的客服回复。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.4,
+    "maxTokens": 1600,
+    "requiredTools": [],
+    "version": "1.0.0",
+    "filePath": "skills/response-generator.md"
+  },
+  {
+    "id": "risk-check",
+    "name": "风险检查",
+    "description": "对候选回复执行价格、承诺、特殊人群、售后与诈骗风险审计。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "maxTokens": 1800,
+    "requiredTools": [
+      "query_products",
+      "calculate_price",
+      "query_orders"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/risk-check.md"
+  },
+  {
+    "id": "clarification-question",
+    "name": "澄清提问",
+    "description": "信息不足时提出最少且可回答的澄清问题。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "maxTokens": 800,
+    "requiredTools": [],
+    "version": "1.0.0",
+    "filePath": "skills/clarification-question.md"
+  },
+  {
+    "id": "product-substitution",
+    "name": "商品替代",
+    "description": "在缺货或禁忌条件下寻找符合预算和安全要求的替代商品。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "maxTokens": 1400,
+    "requiredTools": [
+      "query_products"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/product-substitution.md"
+  },
+  {
+    "id": "after-sales-classification",
+    "name": "售后分类",
+    "description": "将破损、缺件、退换货和退款咨询归类并核对政策。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.1,
+    "maxTokens": 1200,
+    "requiredTools": [
+      "query_orders",
+      "query_logistics"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/after-sales-classification.md"
+  },
+  {
+    "id": "complaint-triage",
+    "name": "投诉分级",
+    "description": "识别食品安全、强烈不满和投诉升级风险，优先人工接管。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.1,
+    "maxTokens": 1200,
+    "requiredTools": [
+      "query_orders"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/complaint-triage.md"
+  },
+  {
+    "id": "conversation-summary",
+    "name": "会话摘要",
+    "description": "压缩会话中的事实、客户诉求、已执行动作和待办事项。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "maxTokens": 1200,
+    "requiredTools": [],
+    "version": "1.0.0",
+    "filePath": "skills/conversation-summary.md"
+  },
+  {
+    "id": "human-handoff-decision",
+    "name": "转人工决策",
+    "description": "在知识不足、高风险或明确要求人工时生成结构化转人工原因。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "maxTokens": 900,
+    "requiredTools": [],
+    "version": "1.0.0",
+    "filePath": "skills/human-handoff-decision.md"
+  },
+  {
+    "id": "gift-scenario-advisor",
+    "name": "送礼场景顾问",
+    "description": "按预算、对象、包装和禁忌提供具名商品的送礼组合。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0.4,
+    "maxTokens": 1600,
+    "requiredTools": [
+      "query_products",
+      "query_activities"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/gift-scenario-advisor.md"
+  },
+  {
+    "id": "allergy-risk-reminder",
+    "name": "过敏风险提醒",
+    "description": "根据商品配料和过敏原提示风险，避免作出医疗承诺。",
+    "enabled": true,
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "maxTokens": 900,
+    "requiredTools": [
+      "query_products"
+    ],
+    "version": "1.0.0",
+    "filePath": "skills/对话问候-skill.md"
+  }
+]

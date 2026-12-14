@@ -1,0 +1,7 @@
+nodeLinker: hoisted
+supportedArchitectures:
+  os: [current]
+  cpu: [current]
+  libc: [current]
+overrides:
+  js-tiktoken: file:./js-tiktoken-1.0.21.tgz

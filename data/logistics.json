@@ -1,0 +1,22 @@
+[
+  {
+    "id": "logistics-1",
+    "name": "顺丰演示运单",
+    "status": "运输中",
+    "description": "已离开杭州转运中心，预计 2 个工作日送达。",
+    "orderNo": "SN20261211001",
+    "trackingNo": "SFDEMO20261211001",
+    "carrier": "顺丰速运",
+    "events": [{"time": "2026-12-11 10:20", "description": "杭州转运中心已发出"}]
+  },
+  {
+    "id": "logistics-2",
+    "name": "中通演示运单",
+    "status": "已签收",
+    "description": "快件本人签收。",
+    "orderNo": "SN20261210018",
+    "trackingNo": "ZTDEMO20261210018",
+    "carrier": "中通快递",
+    "events": [{"time": "2026-12-10 18:42", "description": "快件已签收"}]
+  }
+]

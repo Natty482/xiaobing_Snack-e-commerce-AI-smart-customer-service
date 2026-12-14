@@ -1,0 +1,22 @@
+[
+  {
+    "id": "users-1",
+    "name": "演示用户A",
+    "status": "普通会员",
+    "description": "注册 42 天的活跃用户。",
+    "isNewCustomer": false,
+    "orderHistory": ["orders-1"],
+    "preferences": {"taste": ["原味", "低糖"], "allergens": [], "giftPackaging": true},
+    "points": 120
+  },
+  {
+    "id": "users-2",
+    "name": "演示用户B",
+    "status": "新客",
+    "description": "首次购买且订单尚未完成售后。",
+    "isNewCustomer": true,
+    "orderHistory": ["orders-2"],
+    "preferences": {"taste": ["草莓", "酸甜"], "allergens": [], "giftPackaging": false},
+    "points": 0
+  }
+]

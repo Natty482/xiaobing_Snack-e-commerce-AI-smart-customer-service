@@ -1,0 +1,35 @@
+[
+  {
+    "id": "llm-config-1",
+    "name": "Agent LLM Provider",
+    "status": "classroom-fixture",
+    "description": "Provider 由管理后台持久化配置，密钥只从环境变量读取。",
+    "activeProvider": "classroom-fixture",
+    "activeModel": "snackops-fixture-v2",
+    "providers": [
+      {
+        "id": "classroom-fixture",
+        "name": "课堂 Fixture",
+        "description": "无需外部密钥的确定性演示 Provider，仍经过完整 Planner、Executor 和 Risk Check。",
+        "models": [
+          "snackops-fixture-v1",
+          "snackops-fixture-v2"
+        ]
+      },
+      {
+        "id": "openai-compatible",
+        "name": "OpenAI-compatible",
+        "description": "调用兼容 Chat Completions 的模型端点。",
+        "models": []
+      },
+      {
+        "id": "coze",
+        "name": "Coze",
+        "description": "通过 coze-coding-dev-sdk 调用 Coze 模型。",
+        "models": [
+          "coze-default"
+        ]
+      }
+    ]
+  }
+]

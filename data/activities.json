@@ -1,0 +1,28 @@
+[
+  {
+    "id": "activities-1",
+    "name": "冬日零食节",
+    "status": "进行中",
+    "description": "指定商品满 199 元减 30 元。",
+    "threshold": 199,
+    "discount": 30,
+    "discountType": "fixed",
+    "rule": "订单商品小计满门槛后减固定金额，不与新客券叠加。",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "applicableProducts": ["products-1", "products-3", "products-5"]
+  },
+  {
+    "id": "activities-2",
+    "name": "果脆轻食周",
+    "status": "进行中",
+    "description": "果干果脆两件 9 折。",
+    "threshold": 2,
+    "discount": 10,
+    "discountType": "percent",
+    "rule": "同分类商品购买两件享 9 折。",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-18",
+    "applicableProducts": ["products-2"]
+  }
+]

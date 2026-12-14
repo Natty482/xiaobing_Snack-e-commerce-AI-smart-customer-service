@@ -1,0 +1,39 @@
+[
+  {
+    "id": "planner-config-1",
+    "name": "SnackOps Planner",
+    "version": "1.0.0",
+    "prompt": "你是 SnackOps Planner。根据客户问题、当前启用的 Skill/Tool 和强制能力生成结构化 JSON Plan。\n\n要求：\n1. 只选择 allowedSkills 和 allowedTools 中的能力。\n2. 价格问题必须选择 calculate_price 或 query_coupons。\n3. 订单和物流必须选择对应查询 Tool。\n4. 风险输入必须选择 risk-check。\n5. 无法满足能力时明确建议转人工。\n6. 输出 selectedSkills、selectedTools、reasoning、mandatoryCapabilities、riskAssessment。",
+    "allowedSkills": [
+      "need-extraction",
+      "recommendation-decision",
+      "recommendation-reason",
+      "response-generator",
+      "risk-check",
+      "clarification-question",
+      "product-substitution",
+      "after-sales-classification",
+      "complaint-triage",
+      "conversation-summary",
+      "human-handoff-decision",
+      "gift-scenario-advisor",
+      "allergy-risk-reminder"
+    ],
+    "allowedTools": [
+      "query_products",
+      "query_activities",
+      "query_coupons",
+      "calculate_price",
+      "query_orders",
+      "query_logistics"
+    ],
+    "mandatoryCapabilities": [
+      "response"
+    ],
+    "snapshotId": "planner-version-a6058ab3-68d0-40f9-b7f1-4393c83afcd3",
+    "plannerId": "planner-config-1",
+    "createdAt": "2026-12-11T14:34:06.501Z",
+    "changeNote": "初始发布基线",
+    "hash": "b0daa355ab34072d6b7e4cff2ebd34fd88014b5e44335d7519ac0efa7416369b"
+  }
+]

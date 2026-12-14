@@ -1,0 +1,92 @@
+[
+  {
+    "id": "products-1",
+    "name": "每日坚果礼盒",
+    "status": "在售",
+    "description": "30 包独立装，含巴旦木、腰果与核桃，适合办公室分享。",
+    "category": "坚果炒货",
+    "flavor": "原味",
+    "price": 89.9,
+    "stock": 320,
+    "tags": ["礼盒", "分享装", "独立包装"],
+    "ingredients": ["巴旦木", "腰果", "核桃", "蔓越莓干"],
+    "allergens": ["树坚果", "可能含乳制品"],
+    "nutrition": {
+      "sugarPer100g": "7.2g",
+      "proteinPer100g": "18.5g",
+      "energyPer100g": "512kcal"
+    }
+  },
+  {
+    "id": "products-2",
+    "name": "冻干草莓脆",
+    "status": "在售",
+    "description": "25g 轻巧装，冻干草莓，口感酥脆。",
+    "category": "果干果脆",
+    "flavor": "草莓",
+    "price": 19.9,
+    "stock": 180,
+    "tags": ["轻食", "儿童零食", "独立包装"],
+    "ingredients": ["草莓"],
+    "allergens": [],
+    "nutrition": {
+      "sugarPer100g": "58g",
+      "proteinPer100g": "3.2g",
+      "energyPer100g": "382kcal"
+    }
+  },
+  {
+    "id": "products-3",
+    "name": "海盐苏打饼干",
+    "status": "在售",
+    "description": "低糖海盐口味薄脆饼干，4 小袋装。",
+    "category": "饼干糕点",
+    "flavor": "海盐",
+    "price": 24.8,
+    "stock": 96,
+    "tags": ["低糖", "办公室", "分享装"],
+    "ingredients": ["小麦粉", "植物油", "海盐"],
+    "allergens": ["小麦", "可能含麸质"],
+    "nutrition": {
+      "sugarPer100g": "2.1g",
+      "proteinPer100g": "7.8g",
+      "energyPer100g": "446kcal"
+    }
+  },
+  {
+    "id": "products-4",
+    "name": "无糖薄荷糖",
+    "status": "在售",
+    "description": "薄荷味无糖压片糖，小罐便携装。",
+    "category": "糖果",
+    "flavor": "薄荷",
+    "price": 16.9,
+    "stock": 240,
+    "tags": ["无糖", "便携", "办公室"],
+    "ingredients": ["异麦芽酮糖醇", "薄荷香精", "硬脂酸镁"],
+    "allergens": [],
+    "nutrition": {
+      "sugarPer100g": "0g",
+      "proteinPer100g": "0g",
+      "energyPer100g": "236kcal"
+    }
+  },
+  {
+    "id": "products-5",
+    "name": "芝麻夹心海苔",
+    "status": "在售",
+    "description": "芝麻夹心海苔脆片，咸香口味。",
+    "category": "海味零食",
+    "flavor": "咸香",
+    "price": 29.9,
+    "stock": 68,
+    "tags": ["分享装", "下午茶"],
+    "ingredients": ["海苔", "白芝麻", "麦芽糖"],
+    "allergens": ["芝麻"],
+    "nutrition": {
+      "sugarPer100g": "16g",
+      "proteinPer100g": "12g",
+      "energyPer100g": "498kcal"
+    }
+  }
+]

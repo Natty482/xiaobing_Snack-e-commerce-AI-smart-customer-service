@@ -1,0 +1,1 @@
+export default function Loading(){return <div role="status" aria-label="正在加载"><h1 className="mb-6">正在加载工作台…</h1><div className="grid grid-cols-2 gap-4"><div className="skeleton rounded-lg"/><div className="skeleton rounded-lg"/></div></div>;}

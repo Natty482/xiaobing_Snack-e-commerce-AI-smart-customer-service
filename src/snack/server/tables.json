@@ -1,0 +1,41 @@
+{
+  "activity": [
+    {
+      "activity_id": "a001",
+      "activity_name": "夏季满减",
+      "activity_type": "满减",
+      "rule": "满199减30",
+      "start_time": "2026-06-01 16:43:07",
+      "end_time": "2026-07-31 16:43:15",
+      "eligible_products": "SKU001,SKU002,SKU003,SKU004,SKU005,SKU006,SKU007,SKU008,SKU009,SKU0010,SKU0011,SKU0012,SKU0013,SKU0014,SKU0015,SKU0016,SKU0017,SKU0018,SKU0019,SKU0020,SKU0021,SKU0022,SKU0023,SKU0024,SKU0025,SKU0026,SKU0027,SKU0028",
+      "channel": "抖音",
+      "stackable": "true"
+    }
+  ],
+  "coupon": [
+    {
+      "coupon_id": "c001",
+      "coupon_name": "会员10元券",
+      "coupon_type": "满减券",
+      "threshold": "99",
+      "discount": "10",
+      "eligible_products": "SKU001,SKU002,SKU003,SKU004,SKU005,SKU006,SKU007,SKU008,SKU009,SKU0010,SKU0011,SKU0012,SKU0013,SKU0014,SKU0015,SKU0016,SKU0017,SKU0018,SKU0019,SKU0020,SKU0021,SKU0022,SKU0023,SKU0024",
+      "eligible_user_type": "VIP",
+      "end_until": "2026-07-31 16:30:50",
+      "stackable": "true",
+      "start_time": "2026-06-01 16:46:55"
+    }
+  ],
+  "user": [
+    {
+      "member_level": "VIP",
+      "order_count": "6",
+      "total_spent": "1066",
+      "refund_rate": "0.08",
+      "coupon_sensitivity": "High",
+      "preferred_tags": "低糖、独立包装、办公室、微甜",
+      "risk_level": "normal",
+      "user_id": "001"
+    }
+  ]
+}

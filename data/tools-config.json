@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tools-config-1",
+    "name": "本地工具配置",
+    "status": "演示",
+    "description": "数据源为 JSON；不连接外部订单系统。",
+    "timeoutMs": 5000,
+    "retries": 1
+  }
+]

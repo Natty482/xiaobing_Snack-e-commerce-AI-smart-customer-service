@@ -1,0 +1,36 @@
+[
+  {
+    "id": "orders-1",
+    "name": "订单 SN20261211001",
+    "orderNo": "SN20261211001",
+    "status": "已发货",
+    "description": "演示用户A购买每日坚果礼盒 1 件。",
+    "userId": "users-1",
+    "items": [
+      {"productId": "products-1", "name": "每日坚果礼盒", "quantity": 1, "unitPrice": 89.9}
+    ],
+    "subtotal": 89.9,
+    "discount": 0,
+    "total": 89.9,
+    "logisticsStatus": "运输中",
+    "afterSalesStatus": "无售后",
+    "createdAt": "2026-12-10T06:20:00Z"
+  },
+  {
+    "id": "orders-2",
+    "name": "订单 SN20261210018",
+    "orderNo": "SN20261210018",
+    "status": "已完成",
+    "description": "演示用户B购买冻干草莓脆 2 件。",
+    "userId": "users-2",
+    "items": [
+      {"productId": "products-2", "name": "冻干草莓脆", "quantity": 2, "unitPrice": 19.9}
+    ],
+    "subtotal": 39.8,
+    "discount": 0,
+    "total": 39.8,
+    "logisticsStatus": "已签收",
+    "afterSalesStatus": "缺件申请处理中",
+    "createdAt": "2026-12-09T08:00:00Z"
+  }
+]

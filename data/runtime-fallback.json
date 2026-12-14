@@ -1,0 +1,18 @@
+[
+  {
+    "id": "runtime-fallback-1",
+    "name": "低置信度转人工",
+    "status": "已启用",
+    "description": "连续两次无法从本地知识库获得可验证答案时转人工。",
+    "strategy": "human-handoff",
+    "maxClarifications": 2
+  },
+  {
+    "id": "runtime-fallback-2",
+    "name": "高风险投诉优先接管",
+    "status": "已启用",
+    "description": "食品过敏、疑似诈骗、食品安全或强烈投诉立即转人工，不生成承诺。",
+    "strategy": "immediate-handoff",
+    "triggers": ["过敏", "诈骗", "食品安全", "投诉升级"]
+  }
+]

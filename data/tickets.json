@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tickets-1",
+    "name": "礼盒外包装破损",
+    "status": "待接管",
+    "description": "客户反馈外包装压瘪，内袋暂未发现破损。",
+    "orderNo": "SN20261211001",
+    "priority": "高",
+    "handoffReason": "需要核实客户图片"
+  },
+  {
+    "id": "tickets-2",
+    "name": "草莓脆疑似缺件",
+    "status": "处理中",
+    "description": "订单包含两袋，客户称仅收到一袋。",
+    "orderNo": "SN20261210018",
+    "priority": "中",
+    "handoffReason": "缺少开箱照片"
+  }
+]
