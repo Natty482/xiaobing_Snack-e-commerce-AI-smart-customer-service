@@ -1,0 +1,2 @@
+id,sys_platform,uuid,bstudio_create_time,coupon_id,coupon_name,coupon_type,threshold,discount,eligible_products,eligible_user_type,end_until,stackable,start_time
+1000000000000000002,10000129,demo-user-uuid,2026-07-01 16:30:59,c001,会员10元券,满减券,99,10,"SKU001,SKU002,SKU003,SKU004,SKU005,SKU006,SKU007,SKU008,SKU009,SKU0010,SKU0011,SKU0012,SKU0013,SKU0014,SKU0015,SKU0016,SKU0017,SKU0018,SKU0019,SKU0020,SKU0021,SKU0022,SKU0023,SKU0024",VIP,2026-07-31 16:30:50,true,2026-06-01 16:46:55

@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Bt+zUPmkzA4RbsIpkyWxdjlCKcmPDjxJrjZQBwwgxQw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>小饼同学 · 零食电商 AI 客服演示</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgMTQ1Ij4KPGcgc3Ryb2tlPSIjNTUzMDIwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNSA3N0M4IC0xMyAxNDIgLTE1IDEzNiA3NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgo8cGF0aCBkPSJNMjIgODZRMTEgNjMgMjkgNDVRMzQgMjggNTIgMjdRNjggMTIgODcgMjNRMTA4IDIxIDExOCA0MlExMzcgNTMgMTMwIDc4UTEzNiA5OCAxMTQgMTEyUTEwNyAxMzAgODQgMTI4UTY4IDEzOCA0OSAxMjVRMjggMTIzIDI2IDEwMloiIGZpbGw9IiNlNjhjNDAiLz4KPHBhdGggZD0iTTIyIDc5UTE3IDU1IDMxIDQ2UTM1IDI4IDUyIDI5UTcwIDE1IDg2IDI1UTEwNyAyMyAxMTYgNDNRMTMyIDU1IDEyNiA3NlExMjcgMTE2IDgwIDEyMVEzNSAxMjQgMjIgNzkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2ZmY2M3NSIvPgo8cGF0aCBkPSJNMzQgNTJRNDAgMzUgNTUgMzVNNjMgMzFMNjkgMjkiIHN0cm9rZT0iI2ZmZWRiMCIgZmlsbD0ibm9uZSIvPgo8ZyBmaWxsPSIjNzk0MDI4IiBzdHJva2Utd2lkdGg9IjMiPjxwYXRoIGQ9Ik00OCA0N2w4LTYgNyA5LTEwIDVaIE05MiAzNWwxMCA0LTMgOS0xMS0zWiBNNDEgOTVsMTAgMS0xIDktOC0yWiBNODAgMTEwbDctNyA3IDYtNiA3WiIvPjwvZz4KPHBhdGggZD0iTTc1IDQ2bDItMW0zMyAxMyAxIDFNNTcgMTEyaDEiIHN0cm9rZT0iI2U2OTY0MyIvPgo8cGF0aCBkPSJNNTQgNzJ2NW00Mi01djUiIHN0cm9rZS13aWR0aD0iOCIvPgo8cGF0aCBkPSJNNjYgODFxOSAxNCAxOCAwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTQxIDg1bDYgMW01NiAwIDYtMSIgc3Ryb2tlPSIjZmY4ODYyIiBzdHJva2Utd2lkdGg9IjgiLz4KPGcgZmlsbD0iI2ZmNzEyZCI+PHJlY3QgeD0iNSIgeT0iNjEiIHdpZHRoPSIyMyIgaGVpZ2h0PSIzNyIgcng9IjEwIi8+PHJlY3QgeD0iMTIyIiB5PSI2MSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjM3IiByeD0iMTAiLz48L2c+CjxwYXRoIGQ9Ik0xMyA3MnYxMG0xMTctMTF2MTEiIHN0cm9rZT0iI2ZmYmY3NCIvPgo8cGF0aCBkPSJNMTM1IDk5cS00IDIwLTI4IDE3IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iOTMiIHk9IjExMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzY3MzgyMCIvPgo8L2c+PC9zdmc+DQo=">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+button,textarea{font:inherit;color:inherit;background:transparent}
+[data-slot]{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;border-radius:10px;min-height:36px;padding:0 10px;flex:none}
+button:disabled{opacity:.48}
+img{display:block;height:auto}
+[hidden]{display:none!important}
+
+:root {
+  --orange: #ef6226;
+  --line: #ede7e0;
+  --ink: #322921;
+  --gray: #857f79;
+  --ring: #ffc28f;
+}
+body {
+  background: #f8f7f4;
+  color: var(--ink);
+  font:
+    15px/1.55 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+button,
+a,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:hover:not(:disabled),
+a:hover {
+  color: var(--orange);
+}
+svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.9;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ffbc8b;
+}
+nav {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+nav > div,
+main {
+  width: min(1200px, 94%);
+  margin: auto;
+}
+nav > div,
+header,
+h2,
+.switch,
+.switch button,
+.chips,
+.chips button,
+.flowrow,
+.example,
+.flowrow a,
+.status,
+.log,
+.tags,
+.tags span,
+.actions {
+  display: flex;
+  align-items: center;
+}
+nav > div {
+  height: 76px;
+  gap: 12px;
+}
+nav strong {
+  font-size: 21px;
+  letter-spacing: 0.5px;
+}
+nav span {
+  border-left: 1px solid #ddd6cf;
+  padding-left: 15px;
+  color: #756d65;
+  font-size: 14px;
+}
+.switch {
+  margin-left: auto;
+  background: #f5f4f1;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 2px;
+}
+.switch button {
+  gap: 7px;
+  border-radius: 9px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #79746e;
+  padding: 7px 16px;
+}
+.switch button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 5px #4837261a;
+  color: #e65c1c;
+  font-weight: 600;
+}
+[data-variant="outline"] {
+  border: 1px solid #e8e3de;
+  border-radius: 11px;
+  box-shadow: none;
+}
+nav button[data-slot] {
+  width: 41px;
+  height: 41px;
+}
+nav button[data-slot] svg {
+  width: 20px;
+  height: 20px;
+}
+main {
+  height: min(890px, calc(100dvh - 128px));
+  min-height: 660px;
+  margin: 26px auto;
+  display: grid;
+  grid-template-columns: 1.96fr 1fr;
+  gap: 22px;
+}
+.card {
+  border: 1px solid #eae5df;
+  border-radius: 22px;
+  background: white;
+  box-shadow:
+    0 4px 12px #47311b04,
+    0 1px 2px #47311b04;
+  min-width: 0;
+  overflow: hidden;
+}
+.chat,
+aside,
+.memory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+header {
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 19px 28px;
+}
+header img {
+  background: #fff2de;
+  border-radius: 50%;
+  padding: 3px;
+  width: 48px;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 650;
+  gap: 10px;
+}
+header h2 {
+  font-size: 17px;
+}
+small {
+  display: block;
+  color: var(--gray);
+  font-size: 13px;
+}
+i {
+  display: inline-block;
+  background: #40bc83;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+.reset {
+  margin-left: auto;
+  color: #716a64;
+}
+.mobile {
+  display: none;
+}
+.scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 26px 30px 14px;
+  scrollbar-width: thin;
+}
+.hero {
+  border-radius: 18px;
+  background:
+    url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTgwIj48ZyBzdHJva2U9IiM3MTNiMjAiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MCA5Nikgcm90YXRlKC0xOSkiPjxwYXRoIGZpbGw9IiNmZjllNjQiIGQ9Ik0tMzUtNDJoNjhsLTQgMTB2NzNsNCA5aC02OWw0LTEwdi03MloiLz48cGF0aCBkPSJNLTMxLTMxaDYwTS0zMSAzN2g2MCIgc3Ryb2tlPSIjZmZmMWJjIi8+PGNpcmNsZSByPSIyMiIgZmlsbD0iI2ZmZjRjOSIgc3Ryb2tlPSJub25lIi8+PHBhdGggZD0iTS0xNC0zcTExLTI0IDI3LTQgNyAxNC05IDIxLTE0IDMtMTgtMTdaIiBmaWxsPSIjZmZkNTU3Ii8+PHBhdGggZD0iTS01LTZsLTIgOW0xMC0xMEwxIDYiIHN0cm9rZT0iI2Y5OWIyNSIvPjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ1IDk1KSByb3RhdGUoMjApIj48cGF0aCBmaWxsPSIjODhjZGIzIiBkPSJNLTI3LTQ4aDU0bC0zIDEydjczbDQgMTBoLTU2bDQtMTB2LTczWiIvPjxwYXRoIGQ9Ik0tMjMtMzZoNDZNLTI0IDMzaDQ4IiBzdHJva2U9IiNmZmYiLz48cGF0aCBkPSJNLTE5LTZMMC0yMyAxOC02IDAgMThaIiBmaWxsPSIjZmZmN2JjIi8+PHBhdGggZD0iTS03LTNxNyAxMiAxNCAwIiBmaWxsPSJub25lIi8+PC9nPgo8cGF0aCBkPSJNNjQgMTM3bDIyLTI5aDEyM2wyOCAzMyIgZmlsbD0iI2M2NzQzOCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTYgNzgpIHJvdGF0ZSg3KSB0cmFuc2xhdGUoLTc1IC03NCkiPjxzdmcgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxNDUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDE1MCAxNDUiPgo8ZyBzdHJva2U9IiM1NTMwMjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTE1IDc3QzggLTEzIDE0MiAtMTUgMTM2IDc3IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEwIi8+CjxwYXRoIGQ9Ik0yMiA4NlExMSA2MyAyOSA0NVEzNCAyOCA1MiAyN1E2OCAxMiA4NyAyM1ExMDggMjEgMTE4IDQyUTEzNyA1MyAxMzAgNzhRMTM2IDk4IDExNCAxMTJRMTA3IDEzMCA4NCAxMjhRNjggMTM4IDQ5IDEyNVEyOCAxMjMgMjYgMTAyWiIgZmlsbD0iI2U2OGM0MCIvPgo8cGF0aCBkPSJNMjIgNzlRMTcgNTUgMzEgNDZRMzUgMjggNTIgMjlRNzAgMTUgODYgMjVRMTA3IDIzIDExNiA0M1ExMzIgNTUgMTI2IDc2UTEyNyAxMTYgODAgMTIxUTM1IDEyNCAyMiA3OSIgc3Ryb2tlPSJub25lIiBmaWxsPSIjZmZjYzc1Ii8+CjxwYXRoIGQ9Ik0zNCA1MlE0MCAzNSA1NSAzNU02MyAzMUw2OSAyOSIgc3Ryb2tlPSIjZmZlZGIwIiBmaWxsPSJub25lIi8+CjxnIGZpbGw9IiM3OTQwMjgiIHN0cm9rZS13aWR0aD0iMyI+PHBhdGggZD0iTTQ4IDQ3bDgtNiA3IDktMTAgNVogTTkyIDM1bDEwIDQtMyA5LTExLTNaIE00MSA5NWwxMCAxLTEgOS04LTJaIE04MCAxMTBsNy03IDcgNi02IDdaIi8+PC9nPgo8cGF0aCBkPSJNNzUgNDZsMi0xbTMzIDEzIDEgMU01NyAxMTJoMSIgc3Ryb2tlPSIjZTY5NjQzIi8+CjxwYXRoIGQ9Ik01NCA3MnY1bTQyLTV2NSIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik02NiA4MXE5IDE0IDE4IDAiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNNDEgODVsNiAxbTU2IDAgNi0xIiBzdHJva2U9IiNmZjg4NjIiIHN0cm9rZS13aWR0aD0iOCIvPgo8ZyBmaWxsPSIjZmY3MTJkIj48cmVjdCB4PSI1IiB5PSI2MSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjM3IiByeD0iMTAiLz48cmVjdCB4PSIxMjIiIHk9IjYxIiB3aWR0aD0iMjMiIGhlaWdodD0iMzciIHJ4PSIxMCIvPjwvZz4KPHBhdGggZD0iTTEzIDcydjEwbTExNy0xMXYxMSIgc3Ryb2tlPSIjZmZiZjc0Ii8+CjxwYXRoIGQ9Ik0xMzUgOTlxLTQgMjAtMjggMTciIGZpbGw9Im5vbmUiLz48cmVjdCB4PSI5MyIgeT0iMTEwIiB3aWR0aD0iMTYiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjNjczODIwIi8+CjwvZz48L3N2Zz48L2c+CjxwYXRoIGQ9Ik03MyAxMjhsMTU3IDItMTAgNTZIODZaIiBmaWxsPSIjZmZhNDQ3Ii8+PHBhdGggZD0iTTcyIDEyOGw4MCAyLTE3IDIzLTc4LTVabTgwIDJoNzhsMTUgMjEtNzkgMloiIGZpbGw9IiNmZmRhODgiLz4KPHBhdGggZD0iTTkxIDEzMXEtNC0xNyAxNS0xN3QxNiAxN3EtMTIgMTMtMzEgMFptOTMgMXEtMi0xNyAxNC0xN3QxNCAxN3EtMTQgMTItMjggMFoiIGZpbGw9IiNmZmNiNzMiLz4KPHBhdGggZD0iTTE0NCAxNjRxMC05IDktNCA5LTUgOSA0bC05IDlaIiBmaWxsPSIjZmZmN2Q1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0IDEwbDUgMTEgMTEgNC0xMSA1LTUgMTEtNC0xMS0xMi01IDEyLTRabTIxOSAxMDMgNCAxMCAxMSAzLTExIDUtNCAxMC00LTEwLTEwLTUgMTAtM1oiIGZpbGw9IiNmZmNkMzciIHN0cm9rZS13aWR0aD0iMi40Ii8+CjxwYXRoIGQ9Ik0yMjYgMjVsOC0xM20zIDIxIDE2LTZNMjAgMTM5bDkgNSIgc3Ryb2tlPSIjZmY4NDNkIiBzdHJva2Utd2lkdGg9IjYiLz4KPC9nPjwvc3ZnPg0K) right 5% bottom / auto 99% no-repeat,
+    linear-gradient(110deg, #fff6e8, #ffe5c5);
+  height: clamp(132px, 18vh, 182px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 5%;
+  overflow: hidden;
+}
+h1 {
+  font-weight: 750;
+  font-size: clamp(25px, 2.25vw, 34px);
+  letter-spacing: 0.5px;
+}
+h1 span {
+  color: #e95c19;
+}
+.hero p {
+  margin-top: 5px;
+  color: #896144;
+}
+h3 {
+  font-weight: 600;
+  margin: 26px 0 13px;
+  font-size: 16px;
+}
+.example {
+  width: 100%;
+  gap: 14px;
+  border: 1px solid var(--line);
+  padding: 11px 15px;
+  border-radius: 14px;
+  margin-bottom: 11px;
+  text-align: left;
+  transition: 0.18s;
+}
+.example:hover {
+  background: #fffaf4;
+  border-color: #ffc298;
+  transform: translateY(-1px);
+}
+.example > svg {
+  margin-left: auto;
+  color: #a49b91;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  flex: none;
+}
+.icon svg {
+  width: 21px;
+  height: 21px;
+}
+.t0 {
+  background: #fff0df;
+  color: #ed761e;
+}
+.t1 {
+  background: #e4f6ed;
+  color: #23956a;
+}
+.t2 {
+  background: #f0ebff;
+  color: #9066d9;
+}
+footer {
+  padding: 12px 30px 26px;
+}
+.chips,
+.tags {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.chips button,
+.tags span {
+  gap: 6px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid #e9e4de;
+  padding: 6px 13px;
+  font-size: 13px;
+  color: #655c54;
+}
+.chips button:hover,
+.chips .chosen,
+.tags span {
+  border-color: #ffd1ac;
+  background: #fff6ed;
+  color: #c85119;
+}
+.chips svg {
+  width: 16px;
+  height: 16px;
+  color: #ed732d;
+}
+form {
+  border: 1.5px solid #ffc291;
+  border-radius: 17px;
+  padding: 15px 16px 12px;
+  margin-top: 13px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  box-shadow: 0 2px 8px #f7863710;
+}
+form:focus-within {
+  border-color: #ff8841;
+  box-shadow: 0 0 0 3px #fff3e9;
+}
+textarea {
+  resize: none;
+  outline: none;
+  width: 100%;
+  height: 65px;
+}
+textarea::placeholder {
+  color: #aaa39b;
+}
+[data-variant="default"] {
+  background: var(--orange);
+  color: white !important;
+  border-radius: 11px;
+}
+form button[data-slot] {
+  width: 39px;
+  height: 39px;
+  border-radius: 13px;
+  opacity: 1;
+  background: #ff782f;
+}
+form button[data-slot] svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2.5;
+}
+aside {
+  gap: 20px;
+  min-width: 0;
+  overflow: auto;
+}
+aside section {
+  padding: 24px;
+  flex: none;
+}
+aside h2 > svg {
+  color: var(--orange);
+  width: 22px;
+  height: 22px;
+}
+.flowrow {
+  gap: 13px;
+  position: relative;
+  margin-top: 30px;
+}
+.flowrow:not(:first-of-type):before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  bottom: 100%;
+  height: 30px;
+  border-left: 2px dashed #eee7df;
+}
+.flowrow .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+.flowrow a {
+  font-weight: 600;
+  gap: 5px;
+  width: max-content;
+}
+.flowrow a svg {
+  width: 15px;
+  color: #aba398;
+}
+.flowrow small {
+  margin-top: 3px;
+  font-size: 12px;
+}
+.status {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 4px 9px;
+  background: #f6f5f2;
+  border-radius: 16px;
+  color: #948d84;
+  white-space: nowrap;
+}
+.已完成 {
+  background: #def8ed;
+  color: #178659;
+}
+.运行中,
+.待回复 {
+  background: #fff1da;
+  color: #c86513;
+}
+.失败,
+.error {
+  color: #be4540;
+}
+.log {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 17px;
+  gap: 8px;
+  font-size: 13px;
+  color: #948b82;
+  overflow-wrap: anywhere;
+}
+.log details {
+  max-height: 120px;
+  overflow: auto;
+  flex: 1;
+}
+.memory {
+  flex: 1;
+  min-height: 210px;
+  overflow: auto;
+}
+.memory button[data-slot],
+dialog h2 button,
+.mobile {
+  margin-left: auto;
+  color: #897e75;
+}
+.empty {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  flex: 1;
+  gap: 5px;
+  color: #72685e;
+  font-size: 14px;
+}
+.empty div {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 51px;
+  background: #fff4e4;
+  border-radius: 18px;
+  transform: rotate(-9deg);
+  margin-bottom: 9px;
+}
+.empty svg {
+  width: 30px;
+  height: 30px;
+  color: #ffa555;
+}
+.tags,
+.memory > small {
+  margin-top: 15px;
+}
+.tags span {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  white-space: pre-wrap;
+}
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.row img {
+  width: 36px;
+  flex: none;
+}
+.bubble {
+  max-width: 84%;
+  background: #f7f6f3;
+  padding: 13px 17px;
+  border-radius: 4px 18px 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.mine {
+  justify-content: flex-end;
+}
+.mine .bubble {
+  background: #ffead5;
+  border-radius: 18px 4px 18px 18px;
+}
+.product,
+.steps {
+  border-radius: 12px;
+  background: white;
+  padding: 10px 14px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.product em {
+  float: right;
+  color: var(--orange);
+  font-weight: bold;
+  font-style: normal;
+  margin-left: 10px;
+}
+.steps {
+  display: flex;
+  justify-content: space-between;
+  color: var(--orange);
+}
+.steps span:last-child {
+  color: #aba39d;
+}
+.error button {
+  display: block;
+  margin-top: 10px;
+}
+dialog {
+  margin: auto;
+  max-width: min(94vw, 510px);
+  padding: 26px;
+  border-radius: 20px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #37231250;
+}
+dialog p {
+  font-size: 14px;
+  color: #776b60;
+  margin: 15px 0;
+}
+label {
+  display: block;
+  margin-top: 18px;
+}
+label textarea,
+input {
+  display: block;
+  border: 1px solid #ded6d0;
+  border-radius: 10px;
+  margin: 6px 0;
+  padding: 10px;
+  width: 100%;
+  font: 14px/1.6 monospace;
+}
+label textarea {
+  height: 165px;
+  resize: vertical;
+}
+.actions {
+  justify-content: space-between;
+  margin-top: 22px;
+}
+@media (max-height: 840px) and (min-width: 901px) {
+  nav > div {
+    height: 64px;
+  }
+  main {
+    height: calc(100dvh - 96px);
+    min-height: 615px;
+    margin: 16px auto;
+  }
+  header {
+    padding: 11px 24px;
+  }
+  .scroll {
+    padding: 17px 24px 8px;
+  }
+  .hero {
+    height: 132px;
+  }
+  h3 {
+    margin: 14px 0 10px;
+  }
+  .example {
+    padding: 7px 13px;
+    margin-bottom: 8px;
+  }
+  footer {
+    padding: 6px 24px 16px;
+  }
+  textarea {
+    height: 48px;
+  }
+  aside section {
+    padding: 18px 21px;
+  }
+  .flowrow {
+    margin-top: 21px;
+  }
+  .log {
+    margin-top: 20px;
+    padding-top: 14px;
+  }
+  .memory {
+    min-height: 188px;
+  }
+}
+@media (max-width: 1100px) {
+  main {
+    grid-template-columns: 1.7fr 1fr;
+    gap: 14px;
+  }
+  .hero {
+    background-size:
+      43% auto,
+      cover;
+    background-position:
+      right bottom,
+      center;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  aside section {
+    padding: 17px;
+  }
+  .flowrow {
+    gap: 8px;
+  }
+}
+@media (max-width: 900px) {
+  nav > div {
+    height: 62px;
+    gap: 6px;
+  }
+  nav span,
+  aside,
+  .inspect .chat {
+    display: none;
+  }
+  .inspect aside,
+  .mobile {
+    display: flex;
+  }
+  main {
+    display: flex;
+    margin: 10px auto;
+    height: calc(100dvh - 82px);
+    min-height: 0;
+  }
+  main > .card,
+  aside {
+    width: 100%;
+  }
+  .mobile {
+    margin-left: 0;
+  }
+  aside .mobile {
+    margin-left: auto;
+  }
+  nav img {
+    width: 32px;
+  }
+  nav strong {
+    font-size: 16px;
+  }
+  .switch button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .switch svg {
+    display: none;
+  }
+  nav button[data-slot] {
+    width: 32px;
+    height: 32px;
+  }
+  .card {
+    border-radius: 17px;
+  }
+  header {
+    padding: 12px;
+    gap: 7px;
+  }
+  header img {
+    width: 36px;
+  }
+  header h2 {
+    font-size: 15px;
+  }
+  small {
+    font-size: 12px;
+  }
+  header button[data-slot] {
+    font-size: 12px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .scroll {
+    padding: 14px;
+  }
+  .hero {
+    height: 130px;
+    background-size:
+      min(45%, 211px) auto,
+      cover;
+  }
+  .hero p {
+    width: 55%;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  h3 {
+    margin: 18px 0 10px;
+    font-size: 14px;
+  }
+  .example {
+    font-size: 13px;
+    padding: 10px 8px;
+    gap: 7px;
+  }
+  .example .icon {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+  }
+  .icon svg {
+    width: 18px;
+  }
+  .example > svg {
+    width: 15px;
+  }
+  footer {
+    padding: 8px 14px 15px;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chips button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  form {
+    padding: 10px;
+    margin-top: 10px;
+  }
+  textarea {
+    height: 50px;
+    font-size: 14px;
+  }
+  .bubble {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .row img {
+    width: 29px;
+  }
+  .row {
+    gap: 6px;
+  }
+  .steps {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .memory {
+    min-height: 215px;
+  }
+}
+@media (max-width: 380px) {
+  nav img,
+  header img {
+    display: none;
+  }
+  .chips button {
+    padding: 6px;
+  }
+  .hero {
+    background-size:
+      41% auto,
+      cover;
+  }
+}
+
+.badge{display:flex;align-items:center;gap:6px;font-size:13px;color:#237253;background:#eaf8f0;border-radius:20px;padding:7px 13px;margin-left:auto}
+.memory .tags:empty{display:none}.tags button{font-size:19px;line-height:1.1}
+.log details div{white-space:pre-wrap;margin-top:7px}
+.flowrow strong{font-weight:600}
+@media(max-width:520px){.badge{font-size:12px}header button[data-slot]{white-space:nowrap}}
+</style>
+<body>
+<nav><div><img width="43" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgMTQ1Ij4KPGcgc3Ryb2tlPSIjNTUzMDIwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNSA3N0M4IC0xMyAxNDIgLTE1IDEzNiA3NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgo8cGF0aCBkPSJNMjIgODZRMTEgNjMgMjkgNDVRMzQgMjggNTIgMjdRNjggMTIgODcgMjNRMTA4IDIxIDExOCA0MlExMzcgNTMgMTMwIDc4UTEzNiA5OCAxMTQgMTEyUTEwNyAxMzAgODQgMTI4UTY4IDEzOCA0OSAxMjVRMjggMTIzIDI2IDEwMloiIGZpbGw9IiNlNjhjNDAiLz4KPHBhdGggZD0iTTIyIDc5UTE3IDU1IDMxIDQ2UTM1IDI4IDUyIDI5UTcwIDE1IDg2IDI1UTEwNyAyMyAxMTYgNDNRMTMyIDU1IDEyNiA3NlExMjcgMTE2IDgwIDEyMVEzNSAxMjQgMjIgNzkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2ZmY2M3NSIvPgo8cGF0aCBkPSJNMzQgNTJRNDAgMzUgNTUgMzVNNjMgMzFMNjkgMjkiIHN0cm9rZT0iI2ZmZWRiMCIgZmlsbD0ibm9uZSIvPgo8ZyBmaWxsPSIjNzk0MDI4IiBzdHJva2Utd2lkdGg9IjMiPjxwYXRoIGQ9Ik00OCA0N2w4LTYgNyA5LTEwIDVaIE05MiAzNWwxMCA0LTMgOS0xMS0zWiBNNDEgOTVsMTAgMS0xIDktOC0yWiBNODAgMTEwbDctNyA3IDYtNiA3WiIvPjwvZz4KPHBhdGggZD0iTTc1IDQ2bDItMW0zMyAxMyAxIDFNNTcgMTEyaDEiIHN0cm9rZT0iI2U2OTY0MyIvPgo8cGF0aCBkPSJNNTQgNzJ2NW00Mi01djUiIHN0cm9rZS13aWR0aD0iOCIvPgo8cGF0aCBkPSJNNjYgODFxOSAxNCAxOCAwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTQxIDg1bDYgMW01NiAwIDYtMSIgc3Ryb2tlPSIjZmY4ODYyIiBzdHJva2Utd2lkdGg9IjgiLz4KPGcgZmlsbD0iI2ZmNzEyZCI+PHJlY3QgeD0iNSIgeT0iNjEiIHdpZHRoPSIyMyIgaGVpZ2h0PSIzNyIgcng9IjEwIi8+PHJlY3QgeD0iMTIyIiB5PSI2MSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjM3IiByeD0iMTAiLz48L2c+CjxwYXRoIGQ9Ik0xMyA3MnYxMG0xMTctMTF2MTEiIHN0cm9rZT0iI2ZmYmY3NCIvPgo8cGF0aCBkPSJNMTM1IDk5cS00IDIwLTI4IDE3IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iOTMiIHk9IjExMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzY3MzgyMCIvPgo8L2c+PC9zdmc+DQo="><strong>小饼同学</strong><span>零食电商 AI 客服</span><div class="badge"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6"/></svg>离线演示 · 虚构数据</div></div></nav>
+<main><section class="card chat">
+<header><img width="43" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgMTQ1Ij4KPGcgc3Ryb2tlPSIjNTUzMDIwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0xNSA3N0M4IC0xMyAxNDIgLTE1IDEzNiA3NyIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgo8cGF0aCBkPSJNMjIgODZRMTEgNjMgMjkgNDVRMzQgMjggNTIgMjdRNjggMTIgODcgMjNRMTA4IDIxIDExOCA0MlExMzcgNTMgMTMwIDc4UTEzNiA5OCAxMTQgMTEyUTEwNyAxMzAgODQgMTI4UTY4IDEzOCA0OSAxMjVRMjggMTIzIDI2IDEwMloiIGZpbGw9IiNlNjhjNDAiLz4KPHBhdGggZD0iTTIyIDc5UTE3IDU1IDMxIDQ2UTM1IDI4IDUyIDI5UTcwIDE1IDg2IDI1UTEwNyAyMyAxMTYgNDNRMTMyIDU1IDEyNiA3NlExMjcgMTE2IDgwIDEyMVEzNSAxMjQgMjIgNzkiIHN0cm9rZT0ibm9uZSIgZmlsbD0iI2ZmY2M3NSIvPgo8cGF0aCBkPSJNMzQgNTJRNDAgMzUgNTUgMzVNNjMgMzFMNjkgMjkiIHN0cm9rZT0iI2ZmZWRiMCIgZmlsbD0ibm9uZSIvPgo8ZyBmaWxsPSIjNzk0MDI4IiBzdHJva2Utd2lkdGg9IjMiPjxwYXRoIGQ9Ik00OCA0N2w4LTYgNyA5LTEwIDVaIE05MiAzNWwxMCA0LTMgOS0xMS0zWiBNNDEgOTVsMTAgMS0xIDktOC0yWiBNODAgMTEwbDctNyA3IDYtNiA3WiIvPjwvZz4KPHBhdGggZD0iTTc1IDQ2bDItMW0zMyAxMyAxIDFNNTcgMTEyaDEiIHN0cm9rZT0iI2U2OTY0MyIvPgo8cGF0aCBkPSJNNTQgNzJ2NW00Mi01djUiIHN0cm9rZS13aWR0aD0iOCIvPgo8cGF0aCBkPSJNNjYgODFxOSAxNCAxOCAwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTQxIDg1bDYgMW01NiAwIDYtMSIgc3Ryb2tlPSIjZmY4ODYyIiBzdHJva2Utd2lkdGg9IjgiLz4KPGcgZmlsbD0iI2ZmNzEyZCI+PHJlY3QgeD0iNSIgeT0iNjEiIHdpZHRoPSIyMyIgaGVpZ2h0PSIzNyIgcng9IjEwIi8+PHJlY3QgeD0iMTIyIiB5PSI2MSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjM3IiByeD0iMTAiLz48L2c+CjxwYXRoIGQ9Ik0xMyA3MnYxMG0xMTctMTF2MTEiIHN0cm9rZT0iI2ZmYmY3NCIvPgo8cGF0aCBkPSJNMTM1IDk5cS00IDIwLTI4IDE3IiBmaWxsPSJub25lIi8+PHJlY3QgeD0iOTMiIHk9IjExMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzY3MzgyMCIvPgo8L2c+PC9zdmc+DQo="><div><h2>小饼同学</h2><small><i></i>本地模拟服务</small></div>
+<button class="reset" data-slot><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg>新对话</button><button class="mobile" data-slot data-variant="outline"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 14h7v7h-7zM6 10v5q0 3 3 3h5"/></svg>工作流</button></header>
+<div class="scroll" aria-live="polite"><div class="welcome">
+<div class="hero"><h1>嗨，我是<span>小饼</span>！</h1><p>你的零食小助手，今天想聊点什么？</p></div>
+<h3>你可以这样问我</h3>
+<button class="example"><b class="icon t0"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg></b>帮我查一下订单 SN1001 到哪了？<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="example"><b class="icon t1"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3z M8 10V6a4 4 0 0 1 8 0v4"/></svg></b>推荐几款 40 元以内的追剧零食<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="example"><b class="icon t2"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-1-5-8-3-7 2-4 1-4 7-1 8-2 5 5 9 8 5 3 4 10 0 8-5 3-1 3-7-1-8 1-5-6-7-7-2v15M5 7q0 3 3 3m11-3q0 3-3 3M4 15q4 0 4 2m12-2q-4 0-4 2"/></svg></b>记住我喜欢咸香，不吃辣<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div></div>
+<footer><div class="chips"><button><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg>查订单</button><button><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3z M8 10V6a4 4 0 0 1 8 0v4"/></svg>挑零食</button><button><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-1-5-8-3-7 2-4 1-4 7-1 8-2 5 5 9 8 5 3 4 10 0 8-5 3-1 3-7-1-8 1-5-6-7-7-2v15M5 7q0 3 3 3m11-3q0 3-3 3M4 15q4 0 4 2m12-2q-4 0-4 2"/></svg>记偏好</button></div>
+<form autocomplete="off"><textarea id="ask" aria-label="输入消息" spellcheck="false" maxlength="300" placeholder="输入演示问题，请勿填写真实个人信息…"></textarea><button data-slot data-variant="default" id="send" aria-label="发送" disabled><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form></footer>
+</section><aside><section class="card flow"><h2><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 14h7v7h-7zM6 10v5q0 3 3 3h5"/></svg>工作流动态<button class="mobile" data-slot><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>返回</button></h2>
+<div class="flowrow"><b class="icon t0"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5m-9 5v10M7 5l9 5"/></svg></b><div><strong>订单查询</strong><small>查询订单状态与物流进度</small></div><span class="status">待调用</span></div><div class="flowrow"><b class="icon t1"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3z M8 10V6a4 4 0 0 1 8 0v4"/></svg></b><div><strong>商品推荐</strong><small>根据口味和预算挑选零食</small></div><span class="status">待调用</span></div><div class="flowrow"><b class="icon t2"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-1-5-8-3-7 2-4 1-4 7-1 8-2 5 5 9 8 5 3 4 10 0 8-5 3-1 3-7-1-8 1-5-6-7-7-2v15M5 7q0 3 3 3m11-3q0 3-3 3M4 15q4 0 4 2m12-2q-4 0-4 2"/></svg></b><div><strong>记忆模块</strong><small>记录和读取顾客偏好</small></div><span class="status">待调用</span></div>
+<div class="log">发送消息后，这里会显示模拟结果</div></section>
+<section class="card memory"><h2><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-4-7 4z"/></svg>顾客记忆<button data-slot id="clear" aria-label="清空偏好" title="清空偏好"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></h2>
+<div class="empty"><div><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v13H9l-5 4zM8 10h8m-8 4h5"/></svg></div><strong>还没有偏好记录</strong><small>试着说「记住我喜欢咸香，不吃辣」</small></div>
+<small id="hint" hidden>新对话沿用偏好，刷新页面后清空</small><div class="tags"></div>
+</section></aside></main>
+<script>(()=>{"use strict";
+function orderOf(s) {
+    return s.match(/[a-z]*\d{4,}[a-z\d-]*/i)?.[0].toUpperCase() || "";
+}
+function intent(s) {
+    if (/记住|记一下|记得|忘掉|偏好|记忆|记下/.test(s))
+        return 2;
+    if (/查单|订单|发货|快递|物流|包裹|签收|到哪|配送|运单/.test(s) || orderOf(s))
+        return 0;
+    if (/推荐|想吃|来点|零食|预算|买|换一|元|什么好|海苔|饼干|坚果|薯|果干/.test(s))
+        return 1;
+    if (/喜欢|不吃|爱吃|不要|忌口/.test(s))
+        return 2;
+    return -1;
+}
+function local(i, q, tags) {
+    if (i === 0) {
+        const id = orderOf(q);
+        if (!id)
+            return {
+                reply: "请发一下订单号，我来帮你查进度。可以试试下面的演示订单。",
+                suggest: ["SN1001", "SN1002", "SN1003", "SN1004"],
+            };
+        const state = {
+            SN1001: "运输中 · 包裹已离开杭州转运中心，正在发往上海。请留意配送通知。",
+            SN1002: "已付款，仓库正在打包。发货后就能查看物流。",
+            SN1003: "已签收 · 包裹已放入小区快递柜，请查看取件短信。",
+            SN1004: "物流异常 · 配送地址待确认。建议通过店铺人工客服核实地址。",
+        };
+        return {
+            reply: state[id]
+                ? "订单 " + id + "\n" + state[id]
+                : "没有找到订单 " + id + "，请核对订单号，或试试 SN1001。",
+            steps: id === "SN1001" ? ["已下单", "已发货", "运输中", "已签收"] : undefined,
+            suggest: ["查订单 SN1002", "查订单 SN1004"],
+        };
+    }
+    if (i === 2) {
+        if (/忘掉|清空|删除/.test(q))
+            return { tags: [], reply: "已清空本地偏好。" };
+        if (/记得|有哪些|查看|什么偏好/.test(q))
+            return {
+                reply: tags.length
+                    ? "我记得你说过：" + tags.join("，")
+                    : "还没有保存偏好，告诉我你爱吃什么吧。",
+            };
+        const next = q
+            .replace(/^(请|帮我|麻烦|你|记住|记下|记一下|我|的偏好是|偏好|[：:，, ])+/, "")
+            .split(/[，,。！、]/)
+            .map((t) => t.trim())
+            .filter(Boolean);
+        if (!next.length)
+            return {
+                reply: "想让我记住什么口味呢？",
+                suggest: ["记住我喜欢咸香，不吃辣"],
+            };
+        return {
+            tags: Array.from(new Set([...tags, ...next])),
+            reply: "记住啦！" + next.join("，") + "。下次推荐零食时我会参考这些偏好。",
+            suggest: ["推荐 40 元以内的追剧零食"],
+        };
+    }
+    const context = [...tags, q].join("，");
+    const cap = Number(q
+        .match(/(\d+(?:\.\d+)?)\s*元|预算\s*(\d+)/)
+        ?.slice(1)
+        .find(Boolean) ?? Infinity);
+    const mild = /不.{0,3}辣|忌辣/.test(context);
+    const keys = [
+        "海苔",
+        "薯",
+        "饼干",
+        "果干",
+        "芒果",
+        "坚果",
+        "巧克力",
+        "糖果",
+        "辣",
+        "甜",
+        "咸香",
+        "清淡",
+        "原味",
+        "追剧",
+        "办公室",
+        "分享",
+        "低盐",
+        "牛肉",
+        "礼盒",
+        "爆米花",
+        "低甜",
+        "无糖",
+    ];
+    const avoid = keys.filter((k) => context.includes("不吃" + k) ||
+        context.includes("不要" + k) ||
+        context.includes("不喜欢" + k));
+    const wanted = keys.filter((k) => context.includes(k) && !avoid.includes(k) && !(k === "辣" && mild));
+    const required = wanted.filter((k) => q.includes(k) &&
+        [
+            "海苔",
+            "薯",
+            "饼干",
+            "果干",
+            "芒果",
+            "坚果",
+            "巧克力",
+            "糖果",
+            "牛肉",
+            "礼盒",
+            "爆米花",
+        ].includes(k));
+    const ranked = items
+        .flatMap((p) => {
+        const desc = [
+            p.product_name,
+            p.category,
+            p.taste_tags.replace("不辣", ""),
+            p.scene_tags,
+        ].join(",");
+        if (required.length && !required.some((k) => desc.includes(k)))
+            return [];
+        if (p.stock_status !== "in_stock" ||
+            p.price > cap ||
+            (mild && !p.taste_tags.includes("不辣")) ||
+            avoid.some((k) => desc.includes(k)) ||
+            (/低糖|无糖/.test(context) && !desc.includes("无糖")))
+            return [];
+        const score = wanted.reduce((n, k) => n + (desc.includes(k) ? (q.includes(k) ? 3 : 1) : 0), 0);
+        return [{ p, score }];
+    })
+        .sort((a, b) => b.score - a.score);
+    const products = ranked.slice(0, 3).map((x) => x.p);
+    return {
+        reply: products.length
+            ? (tags.length ? "参考了你记下的「" + tags.join("、") + "」。\n" : "") +
+                (Number.isFinite(cap) ? "单件不超过 " + cap + " 元，" : "") +
+                "这几款现货可以看看："
+            : "暂时没找到合适的现货，试试调整预算或口味？",
+        products,
+        suggest: ["推荐 60 元以内的坚果", "记住我喜欢咸香，不吃辣"],
+    };
+}
+
+const prompts=["帮我查一下订单 SN1001 到哪了？","推荐几款 40 元以内的追剧零食","记住我喜欢咸香，不吃辣"],names=["订单查询","商品推荐","记忆模块"];
+
+const items=[
+ ['青柠小薯片',16,'75g','酸香、不辣','追剧'],
+ ['椒火玉米脆',13,'90g','香辣','追剧'],
+ ['焦糖云朵爆米花',21,'110g','香甜、不辣','追剧、分享'],
+ ['轻盐海苔米饼',19,'80g','咸香、低盐、不辣','办公室、追剧、饼干'],
+ ['松香坚果包',32,'160g','咸香、原味、不辣','办公室、分享'],
+ ['麦田苏打饼干',12,'150g','咸香、清淡、不辣','办公室'],
+ ['橙光芒果干',24,'85g','酸甜、不辣','追剧、果干'],
+ ['原味腰果',35,'180g','清淡、原味、不辣','办公室、坚果'],
+ ['黑巧克力方块',26,'65g','低甜、不辣','办公室'],
+ ['山椒牛肉粒',36,'120g','麻辣、咸香','分享'],
+ ['无糖薄荷糖果',9,'45g','无糖、清凉、不辣','办公室'],
+ ['午后坚果礼盒',54,'300g','原味、不辣','分享'],
+ ['炭烤海苔卷',22,'55g','咸香、不辣','追剧'],
+ ['椰奶夹心饼干',17,'100g','奶香、甜、不辣','追剧'],
+ ['柚子果干',18,'70g','酸甜、不辣','分享']
+].map(([product_name,price,spec,taste_tags,scene_tags])=>({product_name,price,spec,taste_tags,scene_tags,stock_status:'in_stock'}))
+const $=s=>document.querySelector(s), chat=$('.scroll'),input=$('#ask'),send=$('#send'),welcome=$('.welcome')
+let tags=[],busy=false,selected=-1
+function add(parent,tag,text='',cls=''){
+ const el=document.createElement(tag); el.textContent=text;el.className=cls;parent.append(el);return el
+}
+function remember(list){
+ tags=list;$('.empty').hidden=!!tags.length;$('#hint').hidden=!tags.length
+ $('#clear').disabled=!tags.length||busy
+ const box=$('.tags');box.replaceChildren()
+ for(const t of list){
+ const label=add(box,'span',t), remove=add(label,'button','×')
+ remove.setAttribute('aria-label','移除'+t)
+ remove.disabled=busy;remove.onclick=()=>remember(tags.filter(x=>x!==t))
+ }
+}
+function row(text,mine=false){
+ const line=add(chat,'div','',mine?'row mine':'row')
+ if(!mine)line.append($('nav img').cloneNode())
+ return add(line,'div',text,'bubble')
+}
+const shortcuts=[...document.querySelectorAll('footer .chips button')]
+function choose(n){
+ selected=n;shortcuts.forEach((b,i)=>b.classList.toggle('chosen',n===i))
+ input.value=prompts[n]||'';send.disabled=busy||!input.value.trim()
+}
+function lock(b){
+ busy=b;$('.reset').disabled=b;send.disabled=b||!input.value.trim()
+ shortcuts.forEach(x=>x.disabled=b);remember(tags)
+}
+const states=[...document.querySelectorAll('.status')]
+function status(i,s){states[i].textContent=s;states[i].className='status '+s}
+function run(text,n=-1){
+ const q=text.trim();if(!q||busy)return
+ const i=n>=0?n:/我喜欢什么|我的忌口|清空偏好|忘掉|还记得|删除偏好/.test(q)?2:intent(q)
+ welcome.remove();chat.querySelector('.chips')?.remove()
+ row(q,true);choose(-1);lock(true)
+ if(i>=0)status(i,'运行中')
+ const bubble=row(i<0?'正在整理…':names[i]+'中…')
+ chat.scrollTop=chat.scrollHeight
+ setTimeout(()=>{
+ const result=i<0?{reply:'我能帮你查演示订单、推荐零食，或者记下口味。试试这些问题吧。',suggest:prompts}:local(i,q,tags)
+ if(result.tags)remember(result.tags)
+ bubble.textContent=result.reply
+ if(result.steps){const bar=add(bubble,'div','','steps');result.steps.forEach(s=>add(bar,'span',s))}
+ for(const p of result.products||[]){
+ const card=add(bubble,'div','','product')
+ add(card,'strong',p.product_name);add(card,'em','¥'+p.price.toFixed(2));add(card,'small',p.spec+' · '+p.taste_tags)
+ }
+ if(result.suggest){const box=add(chat,'div','','chips');for(const s of result.suggest)add(box,'button',s).onclick=()=>run(s)}
+ if(i>=0){
+ status(i,'已完成')
+ const log=$('.log');log.replaceChildren()
+ const details=add(log,'details');add(details,'summary','最近模拟 · '+names[i]);add(details,'div',result.reply)
+ }
+ lock(false);chat.scrollTop=chat.scrollHeight
+ },440)
+}
+document.querySelectorAll('.example').forEach((b,i)=>b.onclick=()=>run(prompts[i],i))
+shortcuts.forEach((b,i)=>b.onclick=()=>{choose(selected===i?-1:i);input.focus()})
+input.oninput=()=>{send.disabled=busy||!input.value.trim()}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();run(input.value,selected)}}
+$('form').onsubmit=e=>{e.preventDefault();run(input.value,selected)}
+$('#clear').onclick=()=>remember([])
+$('.reset').onclick=()=>{chat.replaceChildren(welcome);choose(-1);states.forEach((_,i)=>status(i,'待调用'));$('.log').textContent='发送消息后，这里会显示模拟结果'}
+$('header .mobile').onclick=()=>$('main').classList.add('inspect')
+$('aside .mobile').onclick=()=>$('main').classList.remove('inspect')
+remember([])
+})()
+</script></body></html>
