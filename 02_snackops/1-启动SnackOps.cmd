@@ -29,14 +29,15 @@ if errorlevel 1 (
 )
 if not exist "node_modules\.modules.yaml" (
   echo 正在安装依赖，请保持联网并等待安装完成。
-  call %runner% install --frozen-lockfile
+  call %runner% install --frozen-lockfile --store-dir .runtime\pnpm-store
   if errorlevel 1 goto fail
 )
+if not exist "node_modules\next\dist\bin\next" goto fail
 echo 请保持此窗口开启，关闭窗口即可停止服务。
 echo 出现 Ready 后，双击同目录的 HTML 文件即可打开网页。
 echo 零食小助手  http://127.0.0.1:5000/demo
 echo 运营工作台  http://127.0.0.1:5000/
-call %runner% dev --webpack
+node scripts\serve.mjs dev --webpack
 if not errorlevel 1 exit /b 0
 :fail
 echo 启动失败，请查看上方报错信息。
