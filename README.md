@@ -68,12 +68,13 @@
 
 ### 其他 HTML 入口
 
+**Windows 启动 SnackOps** · [下载 ZIP](https://github.com/Natty482/xiaobing_Snack-e-commerce-AI-smart-customer-service/archive/refs/heads/main.zip) 并完整解压。首次使用请安装 [Node.js 24](https://nodejs.org/)。进入 `02_snackops`，双击 [`1-启动SnackOps.cmd`](02_snackops/1-启动SnackOps.cmd)，看到 `Ready` 后保持窗口开启，再双击下表中编号 2 或 3 的 HTML 文件。
+
 | 页面 | 用途 | 文件 |
 |---|---|---|
 | `01` 客服客户端 | 订单、推荐、记忆三流程演示 | [`index.html`](01_Snack_SmartCustomerService/index.html) |
-| `02` 完整 Agent 工作台 | 左侧导航、客服体验、Planner/Trace | [`SnackOps-demo.html`](02_snackops/SnackOps-demo.html) |
-| `02` 公开客服体验 | 内联数据的免服务演示 | [`snackops-demo.html`](02_snackops/public/snackops-demo.html) |
-| `02` 独立客服页面 | 可单独分发的单页版本 | [`snackops-standalone.html`](02_snackops/public/snackops-standalone.html) |
+| `02` 零食小助手 | 咨询商品、查询订单、继续追问 | [`2-零食小助手.html`](02_snackops/2-零食小助手.html) |
+| `02` 运营工作台 | 查看执行过程、保存运行记录、管理配置和评测 | [`3-运营工作台.html`](02_snackops/3-运营工作台.html) |
 | `03` V3 开发集复核 | 逐题复核、初评与辅评分歧 | [`复核.html`](03_eval/eval2/local/v3dev/复核.html) |
 | `03` V2 基线复核 | 历史基线逐题复核 | [`复核.html`](03_eval/eval2/local/v2dev/复核.html) |
 | `03` 空复核模板 | 新一轮人工评审模板 | [`review.template.html`](03_eval/eval2/review.template.html) |
