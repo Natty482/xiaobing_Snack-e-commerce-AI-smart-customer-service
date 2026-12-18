@@ -46,8 +46,15 @@
 
 同一条客服回复，顾客关心“我的问题解决了吗”，运营关心“为什么这样答，下次怎么避免答错”。SnackOps 提供了两个观察角度：
 
-- **顾客视角** · [打开单栏客服演示](02_snackops/public/snackops-demo.html)，体验提问、查看回复和继续追问。
-- **运营视角** · [打开完整工作台](02_snackops/SnackOps-demo.html)，查看计划和执行轨迹。要保存新记录、调整能力配置或跑评测，请[启动本地服务](#本地运行)。
+**Windows 本地运行（可保存记录）**
+
+1. 首次使用请安装 [Node.js 24](https://nodejs.org/)（保留 Corepack 组件）。在仓库首页点 **Code → Download ZIP**，完整解压后进入 `02_snackops`。
+2. 双击 `1-启动SnackOps.cmd`。首次启动会联网安装依赖，看到 `Ready` 后保持窗口开启。
+3. 双击 `2-零食小助手.html` 进行对话，或双击 `3-运营工作台.html` 查看执行过程和运行记录。两个页面可以同时打开。
+
+用完关闭启动窗口即可。下次直接从第 2 步开始。默认演示模式无需 API 密钥。
+
+**只看离线演示** · 解压后直接打开 [单栏客服演示](02_snackops/public/snackops-demo.html) 或 [完整工作台](02_snackops/SnackOps-demo.html)。离线操作不会写入本地服务。
 
 建议先问 **“帮我查订单 SN20261211001 的物流，到哪了？”**，然后在工作台核对订单号、物流节点和最终回答。请在本地服务中验证这条查询。这个单号来自 02 的[订单数据](02_snackops/data/orders.json)，与 01 客户端的 SN1002 属于不同数据集。详见[工作台拆解](#snackops-工作台详解)。
 
@@ -354,6 +361,10 @@ flowchart LR
 
 ## 本地运行
 
+**Windows 只运行 SnackOps** 时，安装 Node.js 24 并解压仓库，进入 `02_snackops`，双击 `1-启动SnackOps.cmd`。看到 `Ready` 后双击 `2-零食小助手.html` 或 `3-运营工作台.html` 即可。[详细步骤](02_snackops/README.md#启动)
+
+**命令行启动（可选）**
+
 建议使用 Node.js 24、Corepack 和 Python 3（仅用于评测）。两个应用各有锁文件，01 指定 pnpm 12.26.0，02 指定 pnpm 11.25.0。进入对应目录后使用 `corepack pnpm` 调用项目指定版本。
 
 ```bash
@@ -430,7 +441,7 @@ Import-Csv -Path ./local/v3dev/版本对比.csv -Encoding UTF8 |
 | 现象 | 排查方法 |
 |---|---|
 | 点击 HTML 看到源码 | 下载并解压仓库，用浏览器打开本地 HTML。完整离线工作台的文件名是 `02_snackops/SnackOps-demo.html` |
-| 02 的 5000 端口被占用 | 在 PowerShell 中执行 `$env:DEPLOY_RUN_PORT='5001'`，再启动 02 并访问新端口 |
+| 02 的 5000 端口被占用 | 如果已启动 SnackOps，直接打开编号 2 或 3 的网页。若其他应用占用端口，请先释放 5000，或用命令行设置 `$env:DEPLOY_RUN_PORT='5001'` 后启动，并手动访问新端口 |
 | 返回 `503 PROVIDER_CONFIG_ERROR` | 检查所选 Provider 及必填变量。真实服务配置缺失时不会自动切换为演示模式 |
 | 工作台读不到数据 | 检查 `02_snackops/data` 是否完整、可写。自定义 `SNACKOPS_DATA_DIR` 时先复制初始 JSON；文件损坏时请从备份恢复 |
 | 在离线页面操作后，服务端没有运行记录 | 改用本地服务的 `/demo` 或 `/` 发起请求，再到运行详情中核查 |

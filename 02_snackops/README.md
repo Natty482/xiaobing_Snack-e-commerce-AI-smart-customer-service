@@ -6,14 +6,32 @@
 
 ## 公开仓库数据说明
 
-- 环境变量示例见 `.env.example`，请复制为 `.env.local` 后填写自己的配置；不要提交 `.env.local`。
+- 环境变量示例见 `.env.example`，接入外部模型时再复制为 `.env.local` 并填写自己的配置；不要提交 `.env.local`。
 - `data/runs.json`、标注、评分、改进建议和 A/B 草稿默认清空，运行后由系统重新生成。
 - 演示用户、订单和物流均为虚构数据，仅用于功能展示。
 - 可直接打开根目录的 `index.html`，无需启动服务即可浏览和操作离线演示工作台。
 
 ## 启动
 
-本项目使用 pnpm 11，需要 Node.js 22.13+（本次验收使用 Node.js 24）。Windows 使用 pnpm-workspace.yaml 中的 hoisted 布局，避免符号链接权限问题。执行 `pnpm install`、`pnpm dev`，访问 http://localhost:5000。
+**Windows 本地运行（可保存记录）**
+
+1. 首次使用请安装 [Node.js 24](https://nodejs.org/)（保留 Corepack 组件）。在仓库首页点 **Code → Download ZIP**，完整解压后进入 `02_snackops`。
+2. 双击 `1-启动SnackOps.cmd`。首次启动会联网安装依赖，看到 `Ready` 后保持窗口开启。
+3. 双击 `2-零食小助手.html` 进行对话，或双击 `3-运营工作台.html` 查看执行过程和运行记录。两个页面可以同时打开。
+
+用完关闭启动窗口即可。下次直接从第 2 步开始。默认演示模式无需 API 密钥。
+
+两个 HTML 入口分别打开 [零食小助手](http://127.0.0.1:5000/demo) 和 [运营工作台](http://127.0.0.1:5000/)。如果提示无法连接，请确认启动窗口已显示 `Ready`，再重新打开网页。若提示 5000 端口被占用，请先确认是否已经启动了 SnackOps。
+
+### 命令行启动（可选）
+
+在 `02_snackops` 目录下使用 Node.js 22.13+ 和 pnpm 11。Windows 双击脚本使用 Webpack，手动启动可在最后一行加上 `--webpack`。
+
+```bash
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev
+```
+
 `DEPLOY_RUN_PORT` 覆盖 dev/start 端口。`pnpm build` 后用 `pnpm start` 启动生产服务。
 `pnpm typecheck`、`pnpm lint`、`pnpm validate` 分别执行类型检查、静态检查与组合检查。
 
