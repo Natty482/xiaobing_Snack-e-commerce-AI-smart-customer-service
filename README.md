@@ -60,6 +60,12 @@
 
 ![SnackOps 客服演示预览](docs/readme-assets/02-snackops-demo.png)
 
+**客服对话** · 展开「执行详情」，可以看到小饼先查订单、再查物流，随后生成回复并检查风险。
+
+![SnackOps 客服对话](docs/readme-assets/02-snackops-demo-live.png)
+
+继续查看 [运行详情](#从一次查单看懂-plannerplanskill-和-tool) · [技能库](#13-个-skill-分别负责什么) · [工具库](#6-个-tool-能查什么) · [计划预览](#计划如何受到约束) · [运营中心](#第一步从运营数据找值得回看的对话) · [评测中心](#第三步把失败样本变成回归用例)
+
 ### 03｜Eval 2.0 人工复核页
 
 [打开 `复核.html`](03_eval/eval2/local/v3dev/复核.html)
@@ -137,6 +143,10 @@
 
 ### 从一次查单看懂 Planner、Plan、Skill 和 Tool
 
+**运行详情** · 核对同一笔订单时，把最终回复里的物流节点和预计送达时间，与下方执行记录逐项对照。右侧列出风险检查结果。
+
+![SnackOps 运行详情](docs/readme-assets/02-snackops-trace-live.png)
+
 假设顾客问“帮我查订单 SN20261211001 的物流，到哪了？”。以下按服务端规则说明如何检查一次运行。具体选择了哪些可选技能、执行顺序和最终措辞，以该次 Run 为准。
 
 | 对象 | 它回答的问题 | 查单时应当看到什么 |
@@ -152,6 +162,10 @@
 
 ### 13 个 Skill 分别负责什么
 
+**Skill 技能库** · 选中「需求抽取」，可以查看它关联的工具、模型参数和提示词。
+
+![SnackOps Skill 技能库](docs/readme-assets/02-snackops-skills-live.png)
+
 以下按用途整理[技能注册表](02_snackops/data/skills.json)。注册表描述可选能力，每轮只执行计划选中的相关能力及必要检查。技能名称本身不能证明复杂场景已经解决。
 
 | 业务环节 | Skill ID | 运营人员要核对的结果 |
@@ -166,6 +180,10 @@
 
 ### 6 个 Tool 能查什么
 
+**Tool 工具库** · 选中「查询物流」，对照输入、输出和示例，确认工具需要哪些查询条件。
+
+![SnackOps Tool 工具库](docs/readme-assets/02-snackops-tools-live.png)
+
 | Tool | 重点输入 | 返回结果怎么用 |
 |---|---|---|
 | `query_products` | 关键词、品类、口味、价格上限等 | 核对候选商品和库存，避免推荐错品类 |
@@ -178,6 +196,10 @@
 **工具支持的参数与这次实际传入的参数可能不同。** 例如[工具注册表](02_snackops/data/tools.json)支持按价格上限查商品，但当前[执行器](02_snackops/src/lib/agent/executor.ts)构造商品查询时主要传商品名或“坚果”和结果数量，查券时还使用固定示例金额 120 元。排查预算问题时要打开 Trace 看实际入参，不能仅凭工具名称认定预算已经生效。当前工具面向本地演示数据，没有真实下单、支付、退款或改址接口。
 
 ### 计划如何受到约束
+
+**Planner 管理** · 在右侧输入同一个查单问题，预览计划里选出的技能和工具，再与实际运行记录对照。
+
+![SnackOps Planner 管理](docs/readme-assets/02-snackops-planner-live.png)
 
 [强制能力规则](02_snackops/src/lib/agent/capabilities.ts)先根据当前问题中的关键词识别需求，[计划校验器](02_snackops/src/lib/agent/planner.ts)再检查规划结果。一个问题可以同时触发多项要求。
 
@@ -266,6 +288,10 @@ flowchart LR
 
 ### 第一步：从运营数据找值得回看的对话
 
+**运营中心** · 从「最近运行」找到需要复查的对话，再看右侧的风险等级分布。图中指标只反映本次本地演示。
+
+![SnackOps 运营中心](docs/readme-assets/02-snackops-ops-live.png)
+
 打开 `/ops`，先看运行完成率、平均耗时、失败步骤、人工分流比例、风险分布和低分反馈，再进入 `/runs/[runId]` 查看原始问法和步骤。当前[看板实现](02_snackops/src/lib/ops/dashboard.ts)按第一页最多 1,000 条运行计算完成率等指标，总运行数另取记录总数。评分不高于 3 分计入低分反馈。
 
 | 看到的信号 | 优先抽查什么 | 如何避免误判 |
@@ -291,6 +317,10 @@ flowchart LR
 在 `/ops` 记录改进建议，按 Planner、Skill、Tool 或 Eval 归类。一次尽量只改一个因素。调整评分标准时，要用相同的新标准重评两版，并把评分修正与产品改进分别报告。
 
 ### 第三步：把失败样本变成回归用例
+
+**Eval 评测中心** · 这次演示运行了 10 条平台用例。批次结果把通过、失败、待复核和执行错误分开统计，方便逐类排查。下文的离线评测使用另一套数据。
+
+![SnackOps Eval 评测中心](docs/readme-assets/02-snackops-eval-live.png)
 
 在 `/eval` 保存原始问题和预期行为，设置必要能力、禁止行为、关键词、价格及风险预期。用下面四种输入检查同一项修改，避免只修好原句。
 
